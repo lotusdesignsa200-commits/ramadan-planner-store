@@ -4,7 +4,7 @@
 
 الواجهة HTML واحدة (Tailwind) والباك-إند **Google Apps Script + Google Sheets** — بدون سيرفر خارجي ولا قاعدة بيانات.
 
-**الموقع:** https://lotusdesignsa200-commits.github.io/ramadan-planner-store/
+**الموقع:** LIVE_URL
 
 ## الملفات
 
@@ -31,6 +31,19 @@
 3. شغّل الدالة **`setupSheets()`** مرة واحدة (زرار Run فوق) → بتضيف شيت `reviews` لو مش موجود، وكمان `products` و `orders` لو ناقصين. مش بتلمس أي شيت موجود.
    - أو شغّل `setupReviews()` لو عايز تضيف شيت التقييمات بس.
 4. اتأكد إن في شيت `products` صف فيه `id = ramadan` و `active = TRUE`.
+
+### لو مش لاقي Extensions (تطبيق الموبايل)
+تطبيق Sheets على الموبايل مفيهوش قائمة Extensions، فالحل مشروع **مستقل**:
+
+1. من متصفح الموبايل افتح **script.google.com** ← **New project**.
+2. امسح اللي في المحرر والصق `Code.gs` كله.
+3. افتح الشيت وانسخ الـ ID من الرابط: `docs.google.com/spreadsheets/d/` **`ID`** `/edit`.
+4. في أول الملف حط: `const SPREADSHEET_ID = 'ID بتاعك';`
+5. شغّل `setupSheets()` مرة واحدة ووافق على الصلاحيات (Drive + Gmail + Sheets).
+6. **Deploy ← New deployment ← Web app** · *Execute as:* **Me** · *Who has access:* **Anyone** ← **Deploy**، وانسخ لينك `/exec`.
+
+> لو الشيت على حساب جوجل تاني غير اللي شغّلت بيه السكربت، شاركه معاه بصلاحية **Editor**.
+> سايب `SPREADSHEET_ID` فاضي؟ الكود بيرجع للشيت المربوط (لو موجود) وبيرمي رسالة واضحة لو مفيش.
 
 ### أعمدة الشيت المتوقعة
 الأعمدة بتتقري **بالاسم** من صف العناوين، فالترتيب مش مهم، بس الأسماء لازم تكون كده:
