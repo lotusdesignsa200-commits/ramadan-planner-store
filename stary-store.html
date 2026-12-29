@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مخطط رمضان ٢٠٢٧ | متجر ستاري</title>
+
+  <!-- Open Graph لمشاركة الرابط في واتساب والسوشيال ميديا -->
+  <!-- الروابط مطلقة على عنوان GitHub Pages — لو نقلت الموقع على دومين خاص، غيّر https://lotusdesignsa200-commits.github.io/ramadan-planner-store/ في og:image و og:url و twitter:image و canonical -->
+  <meta property="og:title" content="مخطط رمضان ٢٠٢٧ | متجر ستاري" />
+  <meta property="og:description" content="أكثر من مجرد جدول.. مساحة يومية لتنظيم وردك، أهدافك، ووقتك في رمضان بتصميم بسيط وهادئ. جدول ٣٠ يوم متابعة وملف PDF ديجيتال وجاهز للطباعة." />
+  <meta property="og:image" content="https://lotusdesignsa200-commits.github.io/ramadan-planner-store/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="غلاف مخطط رمضان ٢٠٢٧ — متجر ستاري" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lotusdesignsa200-commits.github.io/ramadan-planner-store/" />
+  <meta property="og:locale" content="ar_EG" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="مخطط رمضان ٢٠٢٧ | متجر ستاري" />
+  <meta name="twitter:description" content="أكثر من مجرد جدول.. مساحة يومية لتنظيم وردك، أهدافك، ووقتك في رمضان بتصميم بسيط وهادئ." />
+  <meta name="twitter:image" content="https://lotusdesignsa200-commits.github.io/ramadan-planner-store/og-image.jpg" />
+
+  <link rel="canonical" href="https://lotusdesignsa200-commits.github.io/ramadan-planner-store/" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #3B134C;
+      --primary-dark: #280B35;
+      --primary-soft: #F3ECF6;
+      --accent: #C9A24B;
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --text: #231927;
+      --muted: #6C5D72;
+      --border: #E8DFEC;
+      --success: #1E7E5A;
+      --danger: #B3261E;
+      --radius: 20px;
+      --shadow: 0 12px 35px rgba(59, 19, 76, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1080px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header - Pill Style */
+    .header-wrap {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      padding: 0 12px;
+    }
+
+    .pill-header {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(59, 19, 76, 0.07);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 12px rgba(59, 19, 76, 0.25);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Main Product Section */
+    .hero {
+      padding: 44px 0 36px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-actions .nav-link.hide-mobile {
+        display: none;
+      }
+    }
+
+    /* Image Card */
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 90px;
+    }
+
+    @media (max-width: 860px) {
+      .media-card {
+        position: static;
+      }
+    }
+
+    .product-img-box {
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(145deg, #F0E6F4, #E5D4EC);
+      aspect-ratio: 4 / 5;
+      display: grid;
+      place-items: center;
+      position: relative;
+    }
+
+    .product-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .downloads-badge {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      background: rgba(59, 19, 76, 0.92);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(6px);
+    }
+
+    .share-bar {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .share-btn {
+      flex: 1;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--primary);
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .share-btn:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    /* Info & Order Card */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1.product-title {
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .stars-inline {
+      color: #E0A800;
+      letter-spacing: 1px;
+      font-size: 1.05rem;
+    }
+
+    .product-desc {
+      font-size: 1.02rem;
+      color: #4A3D50;
+      margin-bottom: 22px;
+    }
+
+    /* Animated Features */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 520px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .feature-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .feature-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .feature-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+
+    .anim-float {
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+
+    .anim-pulse {
+      animation: gentlePulse 2.8s ease-in-out infinite;
+    }
+
+    .feature-item h4 {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.3;
+    }
+
+    .feature-item p {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Unified Pay What You Want Box */
+    .pwyw-box {
+      background: #FCF9FD;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .pwyw-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .pwyw-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .preset-btn {
+      flex: 1;
+      min-width: 72px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--primary);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 9px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .preset-btn.active,
+    .preset-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .amount-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .amount-input-wrap input {
+      width: 100%;
+      padding: 12px 14px 12px 58px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--primary);
+      outline: none;
+      background: #fff;
+    }
+
+    .amount-input-wrap input:focus {
+      border-color: var(--primary);
+    }
+
+    .currency-label {
+      position: absolute;
+      left: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .gift-toggle {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary);
+      cursor: pointer;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+
+    .gift-toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+    }
+
+    .proof-box {
+      background: #FFF9EB;
+      border: 1px dashed var(--accent);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(59, 19, 76, 0.2);
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .status-msg.ok {
+      background: #E8F5EE;
+      color: var(--success);
+    }
+
+    .status-msg.err {
+      background: #FDECEA;
+      color: var(--danger);
+    }
+
+    /* Reviews Section */
+    .reviews-section {
+      padding: 36px 0 56px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .reviews-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 820px) {
+      .reviews-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(59, 19, 76, 0.04);
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .review-name {
+      font-weight: 800;
+      color: var(--primary);
+      font-size: 0.96rem;
+    }
+
+    .review-form-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      height: fit-content;
+    }
+
+    .star-picker {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .star-picker span {
+      color: #D8CFE0;
+      transition: 0.15s;
+    }
+
+    .star-picker span.active {
+      color: #E0A800;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: #F4ECF7;
+      padding: 38px 0 24px;
+      margin-top: 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 720px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    footer h3 {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    footer p, footer li {
+      font-size: 0.9rem;
+      color: #DFCEE7;
+    }
+
+    footer ul {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    footer a:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 16px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #CDB6D8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header-wrap">
+    <header class="pill-header">
+      <a href="#" class="brand">
+        <span class="brand-logo" aria-hidden="true">★</span>
+        <span>متجر ستاري</span>
+      </a>
+      <nav class="nav-actions">
+        <a href="#order" class="nav-link hide-mobile">المنتج</a>
+        <a href="#reviews" class="nav-link hide-mobile">التقييمات</a>
+        <a href="https://instagram.com/_1stary" target="_blank" rel="noopener" class="nav-link">@_1stary</a>
+      </nav>
+    </header>
+  </div>
+
+  <!-- Main Product -->
+  <main class="hero container" id="order">
+    <div class="product-grid">
+
+      <!-- Left: Product Visual & Share -->
+      <div class="media-card">
+        <div class="product-img-box">
+          <img id="productImg" src="product.jpg" alt="مخطط رمضان ٢٠٢٧" onerror="this.style.display='none'; document.getElementById('imgFallback').style.display='flex';" />
+          <div id="imgFallback" style="display:none; flex-direction:column; align-items:center; justify-content:center; padding:28px; text-align:center; color:#3B134C;">
+            <div style="font-size:3rem; margin-bottom:10px;">🌙</div>
+            <strong style="font-size:1.3rem;">مخطط رمضان ٢٠٢٧</strong>
+            <span style="font-size:0.9rem; color:#6C5D72; margin-top:4px;">متجر ستاري</span>
+          </div>
+          <div class="downloads-badge" id="downloadsBadge">
+            <span>📥</span>
+            <span id="downloadsCount">حصل عليه 0 شخص</span>
+          </div>
+        </div>
+
+        <div class="share-bar">
+          <button type="button" class="share-btn" onclick="shareWhatsApp()">
+            <span>واتساب</span>
+          </button>
+          <button type="button" class="share-btn" onclick="shareProduct()">
+            <span>مشاركة / ستوري</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Details & Unified Order Form -->
+      <div class="info-card">
+        <span class="pill-tag">✨ متجر ستاري • منتج رقمي</span>
+        <h1 class="product-title" id="productTitle">مخطط رمضان ٢٠٢٧</h1>
+
+        <div class="rating-summary">
+          <span class="stars-inline" id="avgStars">★★★★★</span>
+          <span id="avgRatingText">لا توجد تقييمات بعد</span>
+        </div>
+
+        <p class="product-desc" id="productDesc">
+          أكثر من مجرد جدول.. هو مساحة يومية لتنظيم وردك، أهدافك، ووقتك في رمضان بتصميم بسيط وجميل يرافقك طوال الشهر.
+        </p>
+
+        <!-- Features with subtle motion -->
+        <div class="features-grid">
+          <div class="feature-item">
+            <div class="feature-icon anim-float" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="3"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+                <path d="M9 15l2 2 4-4"></path>
+              </svg>
+            </div>
+            <div>
+              <h4>جدول ٣٠ يوم متابعة</h4>
+              <p>تنظيم يومي للعبادات والأهداف</p>
+            </div>
+          </div>
+
+          <div class="feature-item">
+            <div class="feature-icon anim-pulse" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="13" y2="17"></line>
+              </svg>
+            </div>
+            <div>
+              <h4>ملف PDF ديجيتال وجاهز للطباعة</h4>
+              <p>مناسب للتابلت أو الطباعة المنزلية</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified Pay-What-You-Want + Free -->
+        <form id="orderForm">
+          <div class="pwyw-box">
+            <div class="pwyw-title">اختر القيمة التي تراها مناسبة</div>
+            <p class="pwyw-sub">
+              المخطط متاح للجميع مجاناً؛ وإن لمست فيه قيمة وجمالاً يمكنك ترك مساهمة حرة كدعم لاستمرار الأعمال الهادفة.
+            </p>
+            <div class="preset-row">
+              <button type="button" class="preset-btn active" data-amount="0">مجاني (0)</button>
+              <button type="button" class="preset-btn" data-amount="50">50 ج.م</button>
+              <button type="button" class="preset-btn" data-amount="100">100 ج.م</button>
+              <button type="button" class="preset-btn" data-amount="200">200 ج.م</button>
+            </div>
+            <div class="amount-input-wrap">
+              <input type="number" id="amountInput" min="0" step="1" value="0" placeholder="أو اكتب المبلغ الذي تريده" />
+              <span class="currency-label">ج.م</span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="emailInput">البريد الإلكتروني (لإرسال الملف)</label>
+            <input type="email" id="emailInput" required placeholder="example@gmail.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="phoneInput">رقم الهاتف (مصري)</label>
+            <input type="tel" id="phoneInput" required placeholder="01xxxxxxxxx" pattern="^01[0125]\d{8}$" />
+          </div>
+
+          <label class="gift-toggle">
+            <input type="checkbox" id="giftCheck" />
+            <span>أريد إرسال المخطط كإهداء لشخص آخر</span>
+          </label>
+
+          <div id="giftFields" class="hidden">
+            <div class="form-group">
+              <label for="toEmailInput">البريد الإلكتروني للمُهدى إليه</label>
+              <input type="email" id="toEmailInput" placeholder="friend@gmail.com" />
+            </div>
+            <div class="form-group">
+              <label for="giftMsgInput">رسالة الإهداء (اختياري)</label>
+              <textarea id="giftMsgInput" rows="2" placeholder="رمضان كريم.. أتمنى لك شهراً هادئاً ومثمراً"></textarea>
+            </div>
+          </div>
+
+          <div id="proofBox" class="proof-box hidden">
+            <strong>تحويل المساهمة (InstaPay / Vodafone Cash):</strong>
+            <div style="margin:6px 0 10px; color:#5A4415;">
+              حوّل المبلغ إلى: <strong id="paymentInfo">010xxxxxxxx</strong> ثم ارفع صورة الإيصال ليصلك الملف بعد المراجعة.
+            </div>
+            <div class="form-group" style="margin-bottom:0;">
+              <label for="proofInput">صورة إيصال التحويل (PNG / JPG)</label>
+              <input type="file" id="proofInput" accept="image/png,image/jpeg,image/webp" />
+            </div>
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">احصل على المخطط مجاناً</button>
+          <div id="orderStatus" class="status-msg hidden"></div>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Reviews Section -->
+  <section class="reviews-section container" id="reviews">
+    <div class="section-head">
+      <h2>آراء المستخدمين وتقييماتهم</h2>
+    </div>
+
+    <div class="reviews-layout">
+      <div id="reviewsList">
+        <div class="review-card">
+          <p style="color:var(--muted);">كن أول من يشاركنا رأيه في مخطط رمضان ٢٠٢٧ بعد تجربته!</p>
+        </div>
+      </div>
+
+      <form class="review-form-card" id="reviewForm">
+        <h3 style="color:var(--primary); font-size:1.1rem; margin-bottom:10px;">أضف تقييمك</h3>
+        <div class="star-picker" id="starPicker" aria-label="اختر التقييم">
+          <span data-val="1" class="active">★</span>
+          <span data-val="2" class="active">★</span>
+          <span data-val="3" class="active">★</span>
+          <span data-val="4" class="active">★</span>
+          <span data-val="5" class="active">★</span>
+        </div>
+        <div class="form-group">
+          <label for="reviewName">اسمك</label>
+          <input type="text" id="reviewName" required placeholder="مثال: أحمد محمد" />
+        </div>
+        <div class="form-group">
+          <label for="reviewComment">تعليقك</label>
+          <textarea id="reviewComment" rows="3" placeholder="إيه أكتر حاجة عجبتك في المخطط؟"></textarea>
+        </div>
+        <button type="submit" class="submit-btn" id="reviewBtn">نشر التقييم</button>
+        <div id="reviewStatus" class="status-msg hidden"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>متجر ستاري</h3>
+          <p>تصميم بعشوائية وروح فنية.. منتجات رقمية ومخططات هادئة وممتعة بصرياً.</p>
+        </div>
+        <div>
+          <h3>تواصل معنا</h3>
+          <ul>
+            <li>إنستجرام: <a href="https://instagram.com/_1stary" target="_blank" rel="noopener">@_1stary</a></li>
+            <li>تيك توك: <a href="https://www.tiktok.com/@_1lotus" target="_blank" rel="noopener">@_1lotus</a></li>
+            <li>البريد: <a href="mailto:Lotusdesignsa200@gmail.com">Lotusdesignsa200@gmail.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>روابط سريعة</h3>
+          <ul>
+            <li><a href="#order">طلب المخطط</a></li>
+            <li><a href="#reviews">التقييمات</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 متجر ستاري — جميع الحقوق محفوظة
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CONFIG = {
+      SCRIPT_URL: 'PUT_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE',
+      PRODUCT_ID: 'ramadan',
+      PAYMENT_INFO: '010xxxxxxxx (InstaPay / Vodafone Cash)'
+    };
+
+    document.getElementById('paymentInfo').textContent = CONFIG.PAYMENT_INFO;
+
+    const amountInput = document.getElementById('amountInput');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+    const proofBox = document.getElementById('proofBox');
+    const submitBtn = document.getElementById('submitBtn');
+    const giftCheck = document.getElementById('giftCheck');
+    const giftFields = document.getElementById('giftFields');
+
+    function updateAmountUI() {
+      const val = Number(amountInput.value) || 0;
+      presetBtns.forEach(b => b.classList.toggle('active', Number(b.dataset.amount) === val));
+      if (val > 0) {
+        proofBox.classList.remove('hidden');
+        submitBtn.textContent = `إرسال الطلب ومساهمة ${val} ج.م`;
+      } else {
+        proofBox.classList.add('hidden');
+        submitBtn.textContent = 'احصل على المخطط مجاناً';
+      }
+    }
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        amountInput.value = btn.dataset.amount;
+        updateAmountUI();
+      });
+    });
+
+    amountInput.addEventListener('input', updateAmountUI);
+    giftCheck.addEventListener('change', () => {
+      giftFields.classList.toggle('hidden', !giftCheck.checked);
+    });
+
+    // Share helpers
+    function getShareText() {
+      const title = document.getElementById('productTitle').textContent;
+      const desc = document.getElementById('productDesc').textContent.trim();
+      return `${title} | متجر ستاري\n${desc}`;
+    }
+
+    function shareWhatsApp() {
+      const text = encodeURIComponent(`${getShareText()}\n${window.location.href}`);
+      window.open(`https://wa.me/?text=${text}`, '_blank');
+    }
+
+    async function shareProduct() {
+      const text = getShareText();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'متجر ستاري', text, url: window.location.href });
+        } catch (e) {}
+      } else {
+        await navigator.clipboard.writeText(`${text}\n${window.location.href}`);
+        alert('تم نسخ رابط ونبذة المنتج! شاركهم في الواتساب أو الاستوري.');
+      }
+    }
+
+    // Read image proof as base64
+    function toBase64(file) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.onerror = reject;
+        r.readAsDataURL(file);
+      });
+    }
+
+    function showStatus(el, msg, ok) {
+      el.textContent = msg;
+      el.className = `status-msg ${ok ? 'ok' : 'err'}`;
+      el.classList.remove('hidden');
+    }
+
+    // Order form submit
+    document.getElementById('orderForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('orderStatus');
+      const amount = Number(amountInput.value) || 0;
+      const gift = giftCheck.checked;
+      const mode = gift ? 'gift' : (amount > 0 ? 'paid' : 'free');
+
+      let proof = '';
+      if (amount > 0) {
+        const file = document.getElementById('proofInput').files[0];
+        if (!file) {
+          showStatus(statusEl, 'ارفع صورة إيصال التحويل الأول.', false);
+          return;
+        }
+        proof = await toBase64(file);
+      }
+
+      if (CONFIG.SCRIPT_URL.startsWith('PUT_YOUR')) {
+        showStatus(statusEl, 'تم تجهيز الطلب! اربط رابط Google Apps Script في CONFIG.SCRIPT_URL لتفعيل الإرسال.', true);
+        return;
+      }
+
+      submitBtn.disabled = true;
+      try {
+        const res = await fetch(CONFIG.SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            product: CONFIG.PRODUCT_ID,
+            mode,
+            email: document.getElementById('emailInput').value.trim(),
+            phone: document.getElementById('phoneInput').value.trim(),
+            to: gift ? document.getElementById('toEmailInput').value.trim() : '',
+            msg: gift ? document.getElementById('giftMsgInput').value.trim() : '',
+            amount,
+            proof
+          })
+        });
+        const data = await res.json();
+        showStatus(statusEl, data.message || (data.ok ? 'تم إرسال طلبك بنجاح!' : 'حدث خطأ، جرّب تاني.'), !!data.ok);
+        if (data.ok) {
+          e.target.reset();
+          amountInput.value = '0';
+          giftFields.classList.add('hidden');
+          updateAmountUI();
+          loadStoreData();
+        }
+      } catch (err) {
+        showStatus(statusEl, 'حصل خطأ في الاتصال، حاول مرة تانية.', false);
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    // Reviews star picker
+    let selectedRating = 5;
+    const starSpans = document.querySelectorAll('#starPicker span');
+    starSpans.forEach(s => {
+      s.addEventListener('click', () => {
+        selectedRating = Number(s.dataset.val);
+        starSpans.forEach(x => x.classList.toggle('active', Number(x.dataset.val) <= selectedRating));
+      });
+    });
+
+    document.getElementById('reviewForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('reviewStatus');
+      if (CONFIG.SCRIPT_URL.startsWith('PUT_YOUR')) {
+        showStatus(statusEl, 'تم تسجيل التقييم تجريبياً! اربط رابط Apps Script ليظهر للجميع.', true);
+        return;
+      }
+      const btn = document.getElementById('reviewBtn');
+      btn.disabled = true;
+      try {
+        const res = await fetch(CONFIG.SCRIPT_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            action: 'review',
+            product: CONFIG.PRODUCT_ID,
+            name: document.getElementById('reviewName').value.trim(),
+            rating: selectedRating,
+            comment: document.getElementById('reviewComment').value.trim()
+          })
+        });
+        const data = await res.json();
+        showStatus(statusEl, data.message || (data.ok ? 'شكراً لتقييمك!' : 'تعذّر إرسال التقييم.'), !!data.ok);
+        if (data.ok) {
+          e.target.reset();
+          loadStoreData();
+        }
+      } catch (err) {
+        showStatus(statusEl, 'تعذّر الاتصال بالسيرفر.', false);
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    // Load live downloads & reviews from Apps Script
+    async function loadStoreData() {
+      if (CONFIG.SCRIPT_URL.startsWith('PUT_YOUR')) return;
+      try {
+        const res = await fetch(CONFIG.SCRIPT_URL);
+        const products = await res.json();
+        const p = products.find(x => x.id === CONFIG.PRODUCT_ID) || products[0];
+        if (!p) return;
+
+        if (p.downloads !== undefined) {
+          document.getElementById('downloadsCount').textContent = `حصل عليه ${p.downloads} شخص`;
+        }
+        if (p.reviews && p.reviews.length) {
+          document.getElementById('avgRatingText').textContent = `${p.avgRating} (${p.reviews.length} تقييم)`;
+          document.getElementById('reviewsList').innerHTML = p.reviews.map(r => `
+            <div class="review-card">
+              <div class="review-top">
+                <span class="review-name">${escapeHtml(r.name)}</span>
+                <span class="stars-inline">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</span>
+              </div>
+              <p style="font-size:0.94rem; color:#4A3D50;">${escapeHtml(r.comment || '')}</p>
+            </div>
+          `).join('');
+        }
+      } catch (e) {}
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    loadStoreData();
+  </script>
+</body>
+</html>
