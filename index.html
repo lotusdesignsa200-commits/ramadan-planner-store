@@ -105,6 +105,9 @@
     ::-webkit-scrollbar-thumb { background: #D7C6DE; border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: #3B134C; }
 
+    /* روابط القائمة بتوقف تحت الهيدر العايم بدل ما يتغطى العنوان */
+    section[id], footer[id] { scroll-margin-top: 6rem; }
+
     /* Toast transition */
     #toast {
       transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
