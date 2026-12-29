@@ -12,8 +12,21 @@
  *  - status في orders: 'pending' (مستني مراجعة الإيصال) أو 'sent' (اتسلّم).
  *  - عدد التحميلات = عدد صفوف orders اللي حالتها 'sent'.
  *  - reviews.approved: TRUE تظهر على طول، FALSE تستنى موافقتك من الشيت.
+ *
+ *  بيشتغل بطريقتين:
+ *  1) مربوط بشيت (Bound): من جوه الشيت ← Extensions ← Apps Script. مفيش حاجة تتظبط.
+ *  2) مشروع مستقل (Standalone): من script.google.com — في الحالة دي لازم تحط
+ *     SPREADSHEET_ID تحت (الـ ID اللي في رابط الشيت بين /d/ و /edit)،
+ *     لأن المشروع المستقل مش عارف هو تابع لأنهي شيت.
  * ============================================================
  */
+
+/**
+ * ID الشيت اللي الكود بيشتغل عليه.
+ * سيبه فاضي لو الكود مربوط بالشيت (Extensions ← Apps Script).
+ * لو المشروع مستقل، حط الـ ID: docs.google.com/spreadsheets/d/[ID هنا]/edit
+ */
+const SPREADSHEET_ID = '';
 
 const CONFIG = {
   SHEET_PRODUCTS: 'products',
@@ -41,6 +54,25 @@ const CONFIG = {
    1) الأدوات المساعدة
    ============================================================ */
 
+/**
+ * بيرجّع الشيت اللي الكود بيشتغل عليه:
+ * بالمُعرِّف لو SPREADSHEET_ID متظبط (مشروع مستقل)، وإلا الشيت المربوط.
+ */
+function ss_() {
+  if (SPREADSHEET_ID) {
+    try {
+      return SpreadsheetApp.openById(SPREADSHEET_ID);
+    } catch (err) {
+      throw new Error('مش قادر أفتح الشيت بالـ ID المكتوب في SPREADSHEET_ID. راجع الـ ID وإن الإيميل ده عنده صلاحية عليه.');
+    }
+  }
+  const active = SpreadsheetApp.getActive();
+  if (!active) {
+    throw new Error('مفيش شيت مربوط بالمشروع. لو بتشتغل من مشروع مستقل (script.google.com) حط ID الشيت في SPREADSHEET_ID فوق.');
+  }
+  return active;
+}
+
 /** بيرجّع رد JSON للفرونت-إند */
 function json_(data) {
   return ContentService
@@ -50,7 +82,7 @@ function json_(data) {
 
 /** بيرجّع شيت بالاسم، وبيرمي رسالة واضحة لو مش موجود */
 function sheet_(name) {
-  const sh = SpreadsheetApp.getActive().getSheetByName(name);
+  const sh = ss_().getSheetByName(name);
   if (!sh) {
     throw new Error('مفيش شيت اسمه "' + name + '". شغّل setupSheets() مرة واحدة أو ضيفه يدوي.');
   }
@@ -59,7 +91,7 @@ function sheet_(name) {
 
 /** بيقرا الشيت كله ويرجّعه مصفوفة أوبجكتس بالمفاتيح من صف العناوين */
 function rows_(name) {
-  const sh = SpreadsheetApp.getActive().getSheetByName(name);
+  const sh = ss_().getSheetByName(name);
   if (!sh) return [];
   const values = sh.getDataRange().getValues();
   if (values.length < 2) return [];
@@ -450,7 +482,7 @@ function escapeHtml_(value) {
 
 /** بتضيف شيت التقييمات لو مش موجود */
 function setupReviews() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   if (!ss.getSheetByName(CONFIG.SHEET_REVIEWS)) {
     const r = ss.insertSheet(CONFIG.SHEET_REVIEWS);
     r.appendRow(['date', 'product', 'name', 'rating', 'comment', 'approved']);
@@ -461,7 +493,7 @@ function setupReviews() {
 
 /** بتضيف الشيتات التلاتة بعناوينها لو مش موجودة (مش بتلمس أي شيت موجود) */
 function setupSheets() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   const plan = [
     [CONFIG.SHEET_PRODUCTS, ['id', 'name', 'desc', 'image', 'active']],
     [CONFIG.SHEET_ORDERS, ['date', 'product', 'mode', 'email', 'phone', 'to', 'msg', 'amount', 'proof', 'status', 'note']],
@@ -486,7 +518,7 @@ function setupSheets() {
  * غيّر الحالة لـ sent وشغّل الدالة دي، وهتتبعت نسخة العميل.
  */
 function sendPendingOrders() {
-  const ss = SpreadsheetApp.getActive();
+  const ss = ss_();
   const sh = ss.getSheetByName(CONFIG.SHEET_ORDERS);
   if (!sh) return 'مفيش شيت orders.';
 
