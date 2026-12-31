@@ -237,42 +237,45 @@
       }
     }
 
-    /* Keep tablet-landscape and desktop product details in a comfortable column. */
+    /* Keep tablet-landscape and desktop product details in a smaller centered column. */
     @media (min-width: 1024px) {
       #productModal .overlay-sheet > :not(#closeProductBtn) {
         width: 100%;
-        max-width: 680px;
+        max-width: 560px;
         margin-left: auto;
         margin-right: auto;
       }
       #productModal .overlay-sheet > #modalGalleryContainer {
-        width: min(100%, 620px, 64vh);
-        max-width: 620px;
+        width: min(100%, 440px, 56vh);
+        max-width: 440px;
       }
       #productModal .overlay-sheet [class~="text-[32px]"] {
-        font-size: 28px;
+        font-size: 25px;
         font-weight: 700;
       }
       #productModal .overlay-sheet [class~="text-[20px]"] {
-        font-size: 17px;
-      }
-      #productModal .overlay-sheet [class~="text-[19px]"] {
         font-size: 16px;
       }
+      #productModal .overlay-sheet [class~="text-[19px]"] {
+        font-size: 15px;
+      }
       #productModal .overlay-sheet [class~="text-[18px]"] {
-        font-size: 15px;
-      }
-      #productModal .overlay-sheet [class~="text-[17px]"] {
-        font-size: 15px;
-      }
-      #productModal .overlay-sheet [class~="text-[16px]"] {
         font-size: 14px;
       }
-      #productModal .overlay-sheet [class~="text-[15px]"] {
+      #productModal .overlay-sheet [class~="text-[17px]"] {
+        font-size: 14px;
+      }
+      #productModal .overlay-sheet [class~="text-[16px]"] {
         font-size: 13px;
+      }
+      #productModal .overlay-sheet [class~="text-[15px]"] {
+        font-size: 12px;
       }
       #productModal .amount-btn {
         font-weight: 600;
+      }
+      #productModal .amount-btn.selected {
+        transform: none;
       }
     }
 
@@ -341,18 +344,18 @@
 <body class="selection:bg-[#391359] selection:text-[#F8EBD2]">
 
   <!-- ================= STICKY STORE HEADER ================= -->
-  <header class="sticky top-0 z-40 w-full bg-[#F8EBD2]/90 backdrop-blur-md border-b border-[#391359]/12">
+  <header class="sticky top-0 z-40 w-full bg-[#391359] backdrop-blur-md border-b border-[#F8EBD2]/[0.12]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <!-- Subtle Brand Mark -->
       <a href="#top" class="flex items-center gap-2 group" dir="ltr">
-        <span class="font-display-en text-2xl font-medium italic text-[#391359] group-hover:text-[#F44336] transition-colors">stary</span>
+        <span class="font-display-en text-2xl font-medium italic text-[#F8EBD2] group-hover:text-[#F44336] transition-colors">stary</span>
         <svg class="w-4 h-4 text-[#F44336]" viewBox="0 0 24 24" fill="currentColor">
           <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
         </svg>
       </a>
 
       <!-- Quick Store Navigation Links (Desktop & Tablet) -->
-      <nav class="hidden sm:flex items-center gap-6 text-[17px] font-bold text-[#391359]">
+      <nav class="hidden sm:flex items-center gap-6 text-[17px] font-bold text-[#F8EBD2]">
         <a href="#products" class="hover:text-[#F44336] transition-colors">المنتجات</a>
         <a href="#faq" class="hover:text-[#F44336] transition-colors">الأسئلة الشائعة</a>
         <a href="#about" class="hover:text-[#F44336] transition-colors">عني</a>
@@ -360,8 +363,8 @@
       </nav>
 
       <!-- Hand-drawn Shopping Bag Button -->
-      <button id="cartBagBtn" type="button" class="relative p-2 rounded-full hover:bg-[#391359]/[0.07] transition-colors cursor-pointer focus:outline-none" aria-label="سلة التسوق">
-        <svg class="w-6 h-6 text-[#391359]" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <button id="cartBagBtn" type="button" class="relative p-2 rounded-full hover:bg-[#F8EBD2]/[0.08] transition-colors cursor-pointer focus:outline-none" aria-label="سلة التسوق">
+        <svg class="w-6 h-6 text-[#F8EBD2]" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 10H22L23.5 23.5C23.6 24.6 22.7 25.5 21.6 25.5H6.4C5.3 25.5 4.4 24.6 4.5 23.5L6 10Z"/>
           <path d="M10 10V7.5C10 5.3 11.8 3.5 14 3.5C16.2 3.5 18 5.3 18 7.5V10"/>
         </svg>
@@ -557,7 +560,7 @@
           - المنتجات -
         </h2>
         <p class="text-[19px] font-light text-[#391359]/80 mt-1">
-          أفكار معمولة على رواقة، جاهزة توصلك فوراً
+          منتجات رقمية : بساطة.. جمال.. وترتيب.
         </p>
       </div>
 
