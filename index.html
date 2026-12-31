@@ -237,6 +237,45 @@
       }
     }
 
+    /* Keep tablet-landscape and desktop product details in a comfortable column. */
+    @media (min-width: 1024px) {
+      #productModal .overlay-sheet > :not(#closeProductBtn) {
+        width: 100%;
+        max-width: 680px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      #productModal #modalGalleryContainer {
+        width: min(100%, 620px, 64vh);
+        max-width: 620px;
+      }
+      #productModal .overlay-sheet [class~="text-[32px]"] {
+        font-size: 28px;
+        font-weight: 700;
+      }
+      #productModal .overlay-sheet [class~="text-[20px]"] {
+        font-size: 17px;
+      }
+      #productModal .overlay-sheet [class~="text-[19px]"] {
+        font-size: 16px;
+      }
+      #productModal .overlay-sheet [class~="text-[18px]"] {
+        font-size: 15px;
+      }
+      #productModal .overlay-sheet [class~="text-[17px]"] {
+        font-size: 15px;
+      }
+      #productModal .overlay-sheet [class~="text-[16px]"] {
+        font-size: 14px;
+      }
+      #productModal .overlay-sheet [class~="text-[15px]"] {
+        font-size: 13px;
+      }
+      #productModal .amount-btn {
+        font-weight: 600;
+      }
+    }
+
     /* Conditional payment reveal */
     .payment-reveal {
       max-height: 0;
