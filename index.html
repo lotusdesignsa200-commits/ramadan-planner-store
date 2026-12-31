@@ -201,6 +201,42 @@
       transform: translateY(0);
     }
 
+    /* Product details open as a full-screen page, not a floating sheet. */
+    #productModal {
+      padding: 0;
+      justify-content: flex-start;
+      align-items: stretch;
+    }
+    #productModal .overlay-sheet {
+      width: 100%;
+      max-width: none;
+      height: 100vh;
+      min-height: 100vh;
+      max-height: 100vh;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 220ms ease, transform 240ms ease-out;
+    }
+    #productModal.active .overlay-sheet {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @supports (height: 100dvh) {
+      #productModal .overlay-sheet {
+        height: 100dvh;
+        min-height: 100dvh;
+        max-height: 100dvh;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #productModal .overlay-sheet {
+        transition: none;
+      }
+    }
+
     /* Conditional payment reveal */
     .payment-reveal {
       max-height: 0;
@@ -720,8 +756,8 @@
   <!-- ================= PRODUCT MODAL (مخطط رمضان 2027) ================= -->
   <div id="productModal" class="overlay-panel" aria-hidden="true">
     <div class="overlay-sheet p-5 sm:p-7 relative">
-      <button id="closeProductBtn" type="button" class="absolute top-4 left-4 z-10 p-2 rounded-full bg-[#F8EBD2]/90 text-[#F44336] hover:scale-110 transition-transform cursor-pointer" aria-label="إغلاق">
-        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+      <button id="closeProductBtn" type="button" class="absolute top-3 left-3 z-20 w-8 h-8 flex items-center justify-center bg-transparent text-[#F44336] hover:scale-110 transition-transform cursor-pointer" aria-label="إغلاق">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
           <path d="M5 5L19 19M19 5L5 19"/>
         </svg>
       </button>
