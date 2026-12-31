@@ -1365,16 +1365,6 @@
         return;
       }
 
-      if (selectedAmount === 0) {
-        const downloadLink = document.createElement('a');
-        downloadLink.href = 'assets/ramadan-planner-2027.pdf';
-        downloadLink.download = 'ramadan-planner-2027.pdf';
-        downloadLink.hidden = true;
-        document.body.appendChild(downloadLink);
-        downloadLink.click();
-        downloadLink.remove();
-      }
-
       cartBadge.textContent = '1';
       showToast(selectedAmount === 0
         ? `تم تسجيل طلبك! هيوصلك المخطط على ${email}`
