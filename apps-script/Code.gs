@@ -1,9 +1,9 @@
 // حط معرّف ملف PDF من رابط Google Drive بين /d/ و/view.
-const PDF_FILE_ID = '';
+const PDF_FILE_ID = '18OzAbWgejTcrNC4j3YW0yEVu9X_g-K3C';
 // حط معرّف الشيت من الرابط بين /d/ و/edit.
-const SHEET_ID = '';
+const SHEET_ID = '1fljpXageSwBqV6lH9-fysiX5zJihsipBD6T96oLcntg';
 // حط إيميلك اللي يستقبل إشعار المساهمة.
-const OWNER_EMAIL = '';
+const OWNER_EMAIL = 'abdelrhmanegy2008@gmail.com';
 
 const ORDERS_SHEET_NAME = 'orders';
 const STATUS_SENDING = 'جاري الإرسال';
