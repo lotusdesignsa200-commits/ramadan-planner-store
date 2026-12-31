@@ -3,1344 +3,1180 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مخطط رمضان ٢٠٢٧ | مساحتك الهادئة للشهر الكريم</title>
-
-  <!-- ================= Open Graph: معاينة الرابط عند المشاركة (واتساب / تليجرام / فيسبوك) ================= -->
-  <!-- الروابط دي متظبطة على عنوان GitHub Pages. لو نقلت الموقع على دومين خاص، غيّر العنوان في ٤ أماكن: og:image و og:url و twitter:image و canonical (وكمان SITE_URL تحت). -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="1stary" />
-  <meta property="og:locale" content="ar_EG" />
-  <meta property="og:title" content="مخطط رمضان ٢٠٢٧ | 1stary" />
-  <meta property="og:description" content="أكثر من مجرد جدول.. مساحة يومية لتنظيم وردك، أهدافك، ووقتك في رمضان بتصميم هادئ وعملي. متاح مجاناً أو بمساهمة حرة." />
-  <meta property="og:image" content="https://lotusdesignsa200-commits.github.io/ramadan-planner-store/og-image.jpg" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="غلاف مخطط رمضان ٢٠٢٧" />
-  <meta property="og:url" content="https://lotusdesignsa200-commits.github.io/ramadan-planner-store/" />
-
-  <!-- تويتر / إكس -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="مخطط رمضان ٢٠٢٧ | 1stary" />
-  <meta name="twitter:description" content="أكثر من مجرد جدول.. مساحة يومية لتنظيم وردك، أهدافك، ووقتك في رمضان بتصميم هادئ وعملي." />
-  <meta name="twitter:image" content="https://lotusdesignsa200-commits.github.io/ramadan-planner-store/og-image.jpg" />
-
-  <link rel="canonical" href="https://lotusdesignsa200-commits.github.io/ramadan-planner-store/" />
-
+  <title>stary store | متجر ستاري</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Google Fonts: Tajawal & Cairo for crisp Arabic typography -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-
-  <!-- Tailwind Custom Config matching the Deep Plum Star Logo -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            plum: {
-              DEFAULT: '#3B134C',
-              dark: '#2A0C37',
-              light: '#5A2273',
-              soft: '#F4EEF6',
-              tint: '#FAF8F5',
-            },
-            gold: {
-              DEFAULT: '#C8A96A',
-              light: '#DFC793',
-              soft: '#FBF7EE',
-            },
-            cream: '#FAF8F5',
-          },
-          fontFamily: {
-            sans: ['Cairo', 'Tajawal', 'sans-serif'],
-          },
-          boxShadow: {
-            'pill': '0 10px 30px -5px rgba(59, 19, 76, 0.12), 0 4px 12px -4px rgba(0, 0, 0, 0.06)',
-            'card': '0 8px 24px -6px rgba(59, 19, 76, 0.08)',
-            'soft': '0 4px 16px rgba(59, 19, 76, 0.06)',
-          }
-        }
-      }
-    }
-  </script>
+  <!-- Google Fonts: Zain (Arabic 300-900), Fraunces (Editorial Display Serif), Caveat (Handwritten Accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,400&family=Zain:wght@300;400;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
-    body {
-      background-color: #FAF8F5;
-      color: #2A0C37;
-      font-family: 'Cairo', 'Tajawal', sans-serif;
+    :root {
+      --cream: #F8EBD2;
+      --cream-dark: #EFE0C2;
+      --purple: #391359;
+      --coral: #F44336;
+      --ink: #1C0D2A;
+    }
+
+    * {
+      box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Smooth accordion animation */
-    .accordion-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.35s ease, opacity 0.35s ease;
-      opacity: 0;
+    html {
+      scroll-behavior: smooth;
     }
-    .accordion-item.open .accordion-content {
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--cream);
+      color: var(--purple);
+      font-family: 'Zain', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Warm subtle paper grain overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.04;
+      background-image: radial-gradient(var(--purple) 0.7px, transparent 0.7px);
+      background-size: 22px 22px;
+    }
+
+    .font-display-en {
+      font-family: 'Fraunces', serif;
+      letter-spacing: -0.025em;
+    }
+
+    .font-handwritten {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* ================= GENTLE SVG ANIMATIONS ================= */
+    @keyframes legSwing {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      50% {
+        transform: rotate(-7deg);
+      }
+    }
+
+    @keyframes bodyBreath {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-2.5px);
+      }
+    }
+
+    @keyframes floatNote1 {
+      0%, 100% { transform: translate(0, 0) rotate(-6deg); }
+      50% { transform: translate(4px, -10px) rotate(8deg); }
+    }
+
+    @keyframes floatNote2 {
+      0%, 100% { transform: translate(0, 0) rotate(5deg); }
+      50% { transform: translate(-4px, -11px) rotate(-8deg); }
+    }
+
+    @keyframes floatNote3 {
+      0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+      50% { transform: translate(5px, -8px) rotate(9deg); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+
+    @keyframes floatSoftAlt {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(-3deg); }
+    }
+
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .anim-leg-swing {
+      transform-box: fill-box;
+      transform-origin: 20% 10%;
+      animation: legSwing 4s ease-in-out infinite;
+    }
+
+    .anim-body-breath {
+      animation: bodyBreath 5.2s ease-in-out infinite;
+    }
+
+    .anim-note-1 { animation: floatNote1 3.8s ease-in-out infinite; }
+    .anim-note-2 { animation: floatNote2 4.6s ease-in-out infinite; animation-delay: 0.6s; }
+    .anim-note-3 { animation: floatNote3 4.2s ease-in-out infinite; animation-delay: 1.2s; }
+    .anim-float-laptop { animation: floatSoft 6s ease-in-out infinite; }
+    .anim-float-mug { animation: floatSoftAlt 4.4s ease-in-out infinite; animation-delay: 0.3s; }
+    .anim-float-camera { animation: floatSoft 5.1s ease-in-out infinite; animation-delay: 0.8s; }
+    .anim-float-icon { animation: floatSoftAlt 4.5s ease-in-out infinite; }
+
+    .vinyl-spin {
+      animation: spinVinyl 5.5s linear infinite;
+      animation-play-state: paused;
+    }
+    .vinyl-spin.playing {
+      animation-play-state: running;
+    }
+
+    /* ================= FAQ ACCORDION ================= */
+    .faq-answer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, opacity 0.3s ease, padding 0.3s ease;
+    }
+    .faq-item.open .faq-answer {
       max-height: 220px;
       opacity: 1;
+      padding-bottom: 1rem;
     }
-    .accordion-item.open .accordion-icon {
-      transform: rotate(180deg);
+    .faq-item.open .faq-plus-v {
+      transform: scaleY(0);
+      opacity: 0;
     }
-
-    /* Subtle floating animation for mockup */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-    .animate-float {
-      animation: floatSlow 5s ease-in-out infinite;
+    .faq-plus-v {
+      transform-origin: center;
+      transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
-    /* Custom scrollbar */
-    ::-webkit-scrollbar { width: 8px; }
-    ::-webkit-scrollbar-track { background: #FAF8F5; }
-    ::-webkit-scrollbar-thumb { background: #D7C6DE; border-radius: 99px; }
-    ::-webkit-scrollbar-thumb:hover { background: #3B134C; }
-
-    /* روابط القائمة بتوقف تحت الهيدر العايم بدل ما يتغطى العنوان */
-    section[id], footer[id] { scroll-margin-top: 6rem; }
-
-    /* Toast transition */
-    #toast {
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+    /* ================= OVERLAYS ================= */
+    .overlay-panel {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(57, 19, 89, 0.35);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
     }
+    @media (min-width: 640px) {
+      .overlay-panel {
+        align-items: center;
+        padding: 1.5rem;
+      }
+    }
+    .overlay-panel.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .overlay-sheet {
+      width: 100%;
+      max-width: 490px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background-color: var(--cream);
+      border: 2px solid var(--purple);
+      border-radius: 28px 28px 0 0;
+      transform: translateY(28px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 -10px 40px rgba(57, 19, 89, 0.14);
+    }
+    @media (min-width: 640px) {
+      .overlay-sheet {
+        border-radius: 28px;
+      }
+    }
+    .overlay-panel.active .overlay-sheet {
+      transform: translateY(0);
+    }
+
+    /* Conditional payment reveal */
+    .payment-reveal {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(-6px);
+      transition: max-height 0.45s ease, opacity 0.35s ease, transform 0.35s ease;
+    }
+    .payment-reveal.open {
+      max-height: 750px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Amount buttons */
+    .amount-btn {
+      border: 1.8px solid var(--purple);
+      color: var(--coral);
+      background-color: transparent;
+      border-radius: 12px;
+      transition: all 0.2s ease;
+    }
+    .amount-btn:hover {
+      background-color: rgba(57, 19, 89, 0.06);
+    }
+    .amount-btn.selected {
+      background-color: var(--purple);
+      color: var(--cream);
+      border-color: var(--purple);
+      transform: translateY(-1px);
+    }
+
+    /* Toast */
+    #toastBox {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background-color: var(--purple);
+      color: var(--cream);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      z-index: 120;
+      box-shadow: 0 8px 20px rgba(57, 19, 89, 0.22);
+      white-space: nowrap;
+    }
+    #toastBox.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--cream); }
+    ::-webkit-scrollbar-thumb { background: rgba(57, 19, 89, 0.22); border-radius: 999px; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col overflow-x-hidden">
 
-  <!-- ================= FLOATING PILL HEADER (Inspired by reference) ================= -->
-  <header class="sticky top-4 z-50 px-4 w-full">
-    <div class="max-w-5xl mx-auto bg-white/95 backdrop-blur-md rounded-full shadow-pill px-4 sm:px-6 py-2.5 flex items-center justify-between border border-plum/5">
-      
-      <!-- Menu Button -->
-      <button onclick="toggleMobileMenu()" aria-label="القائمة"
-        class="p-2.5 rounded-full text-plum hover:bg-plum-soft transition active:scale-95">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h12M4 17h16"/>
+<body class="selection:bg-[#391359] selection:text-[#F8EBD2]">
+
+  <!-- ================= STICKY STORE HEADER ================= -->
+  <header class="sticky top-0 z-40 w-full bg-[#F8EBD2]/90 backdrop-blur-md border-b border-[#391359]/12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Subtle Brand Mark -->
+      <a href="#top" class="flex items-center gap-2 group" dir="ltr">
+        <span class="font-display-en text-2xl font-medium italic text-[#391359] group-hover:text-[#F44336] transition-colors">stary</span>
+        <svg class="w-4 h-4 text-[#F44336]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z"/>
         </svg>
-      </button>
-
-      <!-- Centered Brand Logo (Recreated cleanly from user's dark purple star character logo) -->
-      <a href="#" class="flex items-center gap-2 group" aria-label="الرئيسية">
-        <div class="w-11 h-11 rounded-full bg-white flex items-center justify-center shadow-sm border border-plum/10 group-hover:scale-105 transition">
-          <svg viewBox="0 0 120 120" class="w-9 h-9" xmlns="http://www.w3.org/2000/svg">
-            <!-- Main playful rounded star body in deep plum -->
-            <path d="M55 20 C60 12, 68 12, 72 22 L77 35 C78 38, 81 40, 84 40 L97 42 C106 43, 108 52, 101 59 L91 68 C89 70, 88 73, 89 76 L92 89 C94 98, 85 104, 77 99 L65 92 C62 90, 58 90, 55 92 L43 99 C35 104, 27 98, 29 89 L32 76 C33 73, 32 70, 30 68 L20 59 C13 52, 15 43, 24 42 L37 40 C40 40, 43 38, 44 35 L55 20 Z" fill="#3B134C"/>
-            <!-- White swirling cute face / S-ribbon inside -->
-            <path d="M50 45 C68 41, 80 48, 76 58 C73 65, 62 67, 56 67 C68 70, 79 78, 74 90 C69 101, 51 102, 42 98 C50 93, 62 90, 62 82 C62 75, 48 73, 41 66 C34 59, 38 48, 50 45 Z" fill="#FFFFFF"/>
-            <!-- Cute eyes -->
-            <ellipse cx="52" cy="56" rx="3.2" ry="4.5" fill="#3B134C"/>
-            <ellipse cx="64" cy="54" rx="3.2" ry="4.5" fill="#3B134C"/>
-            <!-- Sparkles -->
-            <path d="M90 18 Q92 26 99 28 Q92 30 90 38 Q88 30 81 28 Q88 26 90 18 Z" fill="#3B134C"/>
-            <path d="M104 33 Q105 38 109 39 Q105 40 104 45 Q103 40 99 39 Q103 38 104 33 Z" fill="#3B134C"/>
-          </svg>
-        </div>
       </a>
 
-      <!-- Bag / Scroll to Checkout Button -->
-      <button onclick="scrollToOrder()" aria-label="الطلب"
-        class="p-2.5 rounded-full text-plum hover:bg-plum-soft transition relative active:scale-95">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+      <!-- Quick Store Navigation Links (Desktop & Tablet) -->
+      <nav class="hidden sm:flex items-center gap-6 text-[17px] font-bold text-[#391359]">
+        <a href="#products" class="hover:text-[#F44336] transition-colors">المنتجات</a>
+        <a href="#faq" class="hover:text-[#F44336] transition-colors">الأسئلة الشائعة</a>
+        <a href="#about" class="hover:text-[#F44336] transition-colors">عني</a>
+        <a href="#contact" class="hover:text-[#F44336] transition-colors">تواصل معي</a>
+      </nav>
+
+      <!-- Hand-drawn Shopping Bag Button -->
+      <button id="cartBagBtn" type="button" class="relative p-2 rounded-full hover:bg-[#391359]/[0.07] transition-colors cursor-pointer focus:outline-none" aria-label="سلة التسوق">
+        <svg class="w-6 h-6 text-[#391359]" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 10H22L23.5 23.5C23.6 24.6 22.7 25.5 21.6 25.5H6.4C5.3 25.5 4.4 24.6 4.5 23.5L6 10Z"/>
+          <path d="M10 10V7.5C10 5.3 11.8 3.5 14 3.5C16.2 3.5 18 5.3 18 7.5V10"/>
         </svg>
-        <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-gold rounded-full"></span>
+        <span id="cartBadge" class="absolute -top-0.5 -right-0.5 w-5 h-5 rounded-full bg-[#F44336] text-[#F8EBD2] text-[12px] font-bold flex items-center justify-center shadow-sm">
+          0
+        </span>
       </button>
     </div>
-
-    <!-- Compact Mobile Dropdown Menu -->
-    <nav id="mobileMenu" class="hidden max-w-5xl mx-auto mt-2 bg-white rounded-3xl shadow-pill border border-plum/5 p-3">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-center gap-1 text-sm font-semibold text-plum">
-        <a href="#featured-product" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-plum-soft transition">مخطط رمضان ٢٠٢٧</a>
-        <a href="#order-section" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-plum-soft transition">احصل على نسختك</a>
-        <a href="#reviews" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-plum-soft transition">تقييمات</a>
-        <a href="#upcoming-grid" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-plum-soft transition">إصدارات قريبة</a>
-        <a href="#footer-section" onclick="toggleMobileMenu()" class="px-4 py-2.5 rounded-2xl hover:bg-plum-soft transition">تواصل معنا</a>
-      </div>
-    </nav>
   </header>
 
   <!-- ================= MAIN CONTENT ================= -->
-  <main class="flex-1 w-full max-w-5xl mx-auto px-4 pt-6 pb-16">
+  <main id="top" class="max-w-4xl mx-auto px-5 sm:px-8 pt-6 pb-16">
 
-    <!-- Breadcrumb (clean reference touch) -->
-    <div class="flex items-center gap-2 text-xs sm:text-sm text-plum/60 mb-5 px-1">
-      <a href="#" class="hover:text-plum transition">الرئيسية</a>
-      <span>/</span>
-      <a href="#featured-product" class="hover:text-plum transition">منتجات رقمية</a>
-      <span>/</span>
-      <span class="text-plum font-semibold">مخطط رمضان ٢٠٢٧</span>
+    <!-- ================= HERO SECTION ================= -->
+    <section class="relative pt-4 pb-12 sm:pt-10 sm:pb-16 flex flex-col items-center">
+
+      <div class="w-full max-w-[660px] flex flex-col-reverse sm:flex-row items-center justify-between gap-6 sm:gap-4" dir="ltr">
+
+        <!-- Left: Hand-drawn Character + Curved "about" Arrow (BOTH clickable to open About Modal) -->
+        <div class="relative w-[270px] sm:w-[320px] flex flex-col items-center select-none">
+
+          <!-- "about" handwritten label + curved arrow pointing directly at character -->
+          <button type="button" class="open-about-trigger group self-start flex flex-col items-start -mb-6 ml-2 cursor-pointer focus:outline-none" aria-label="تعرف عليّ">
+            <span class="font-handwritten text-[30px] sm:text-[34px] font-bold text-[#391359] leading-none group-hover:text-[#F44336] transition-colors">
+              about
+            </span>
+            <svg class="w-16 h-14 ml-6 -mt-1 text-[#391359] group-hover:text-[#F44336] transition-colors overflow-visible" viewBox="0 0 80 65" fill="none">
+              <path d="M10 4C6 18 18 28 32 22C42 18 38 38 52 46C60 50 64 53 68 58" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M58 55L69 59L68 47" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Floating Music Notes & Tiny Sparkle Stars -->
+          <svg class="anim-note-1 absolute top-10 right-6 w-7 h-7 pointer-events-none" viewBox="0 0 36 36" fill="none">
+            <path d="M18 6V24.5" stroke="#391359" stroke-width="2.3" stroke-linecap="round"/>
+            <path d="M18 6C22 7 25 10 25 13" stroke="#391359" stroke-width="2.3" stroke-linecap="round"/>
+            <ellipse cx="13.5" cy="25.5" rx="5.2" ry="4" transform="rotate(-18 13.5 25.5)" fill="#391359"/>
+          </svg>
+
+          <svg class="anim-note-2 absolute top-[44%] -left-1 w-6 h-6 pointer-events-none" viewBox="0 0 36 36" fill="none">
+            <path d="M19 7V25" stroke="#391359" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M19 7C24 9 27 12 24 16" stroke="#391359" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="14.5" cy="25.5" rx="4.8" ry="3.7" transform="rotate(-22 14.5 25.5)" fill="#391359"/>
+          </svg>
+
+          <svg class="anim-note-3 absolute bottom-[22%] right-0 w-8 h-8 pointer-events-none" viewBox="0 0 44 44" fill="none">
+            <path d="M15 12L31 8V27" stroke="#391359" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M15 12V31" stroke="#391359" stroke-width="2.2" stroke-linecap="round"/>
+            <ellipse cx="11" cy="31.5" rx="4.6" ry="3.4" transform="rotate(-18 11 31.5)" fill="#391359"/>
+            <ellipse cx="27" cy="27.5" rx="4.6" ry="3.4" transform="rotate(-18 27 27.5)" fill="#391359"/>
+          </svg>
+
+          <!-- Tiny floating star accent -->
+          <svg class="anim-note-1 absolute top-20 left-8 w-4 h-4 text-[#F44336] pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14 9.5L21.5 12L14 14.5L12 22L10 14.5L2.5 12L10 9.5L12 2Z"/>
+          </svg>
+
+          <!-- Refined Hand-drawn Line-Art Character Button -->
+          <button type="button" class="open-about-trigger w-full cursor-pointer focus:outline-none group" aria-label="اضغط لقراءة قصتي">
+            <svg class="w-full h-auto overflow-visible anim-body-breath transition-transform duration-300 group-hover:scale-[1.02]" viewBox="0 0 260 290" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Grounded subtle shadow ledge where character sits -->
+              <path d="M62 189C82 192 108 192 132 190" stroke="#391359" stroke-width="2" stroke-linecap="round" stroke-dasharray="5 5" opacity="0.4"/>
+
+              <!-- Grounded Lower Leg & Sneaker (Static) -->
+              <g>
+                <path d="M118 184L113 246" stroke="#1C0D2A" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M138 184L135 246" stroke="#1C0D2A" stroke-width="2.4" stroke-linecap="round"/>
+                <path d="M110 246C104 250 101 256 105 259C116 262 139 261 149 257C153 254 149 247 139 246Z" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="2.3" stroke-linejoin="round"/>
+                <path d="M105 255H148" stroke="#1C0D2A" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M126 247L129 251M132 247L134 251" stroke="#F44336" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+
+              <!-- Upper Crossed Leg & Sneaker (Animated dangling swing!) -->
+              <g class="anim-leg-swing">
+                <path d="M118 156C140 158 155 166 168 198L177 224" stroke="#1C0D2A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M102 174C124 176 136 184 146 210L153 228" stroke="#1C0D2A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Pant cuff fold -->
+                <path d="M150 227C159 230 171 227 179 221" stroke="#1C0D2A" stroke-width="2.3" stroke-linecap="round"/>
+                <!-- Sneaker -->
+                <path d="M153 228C151 235 156 242 167 242C180 243 196 235 204 226C209 220 202 212 191 214C185 215 180 220 177 222" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M156 236C169 238 188 232 201 222" stroke="#1C0D2A" stroke-width="1.7" stroke-linecap="round"/>
+                <!-- Coral red laces -->
+                <path d="M170 224L174 230M176 221L180 227M182 218L186 224" stroke="#F44336" stroke-width="1.8" stroke-linecap="round"/>
+              </g>
+
+              <!-- Cozy Relaxed Hoodie / T-Shirt Torso -->
+              <g>
+                <path d="M98 96C68 106 54 134 58 164C60 182 74 190 96 188C116 186 138 180 148 164" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Subtle shirt wrinkle lines -->
+                <path d="M74 152C82 155 92 156 100 155" stroke="#1C0D2A" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <path d="M134 94C144 108 150 128 148 146" stroke="#1C0D2A" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Hoodie collar curve -->
+                <path d="M106 94C116 104 128 102 136 92" stroke="#1C0D2A" stroke-width="2" stroke-linecap="round"/>
+                <!-- Sleeve -->
+                <path d="M102 108C84 116 78 134 84 154C92 158 104 158 112 154" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Warm Coffee Cup with tiny steam curls -->
+                <path d="M130 132L134 152C138 154 146 154 150 152L153 132Z" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="2.2" stroke-linejoin="round"/>
+                <!-- Coral red cup sleeve -->
+                <path d="M132 140L151 140L150 147L133 147Z" fill="#F44336" opacity="0.88"/>
+                <!-- Cup lid -->
+                <path d="M127 132H156L153 128H130L127 132Z" fill="#1C0D2A"/>
+                <!-- Steam wisps -->
+                <path d="M138 122C136 118 140 115 138 111" stroke="#391359" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+                <path d="M145 123C147 119 143 116 145 112" stroke="#391359" stroke-width="1.6" stroke-linecap="round" opacity="0.65"/>
+
+                <!-- Arm & Hands gently holding cup -->
+                <path d="M90 154C104 160 120 158 132 153" stroke="#1C0D2A" stroke-width="2.3" stroke-linecap="round"/>
+                <path d="M132 153C138 151 144 153 149 151M136 157C142 156 148 155 153 153" stroke="#1C0D2A" stroke-width="2" stroke-linecap="round"/>
+                <path d="M148 140C155 140 157 146 153 149" stroke="#1C0D2A" stroke-width="2" stroke-linecap="round"/>
+              </g>
+
+              <!-- Head & Baseball Cap looking dreamily up at the stars -->
+              <g>
+                <path d="M112 88L110 98M132 82L133 94" stroke="#1C0D2A" stroke-width="2.2" stroke-linecap="round"/>
+                <!-- Face profile -->
+                <path d="M124 46C135 46 141 52 142 58L147 63L142 66C142 73 136 80 126 82C114 84 103 75 103 63C103 54 108 48 114 46" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <!-- Soft blush dot on cheek -->
+                <circle cx="132" cy="66" r="3" fill="#F44336" opacity="0.25"/>
+                <!-- Ear -->
+                <path d="M116 61C112 61 110 65 113 69C115 71 118 70 118 68" stroke="#1C0D2A" stroke-width="1.9" stroke-linecap="round"/>
+                <!-- Calm dreamy eye looking up -->
+                <circle cx="135" cy="57" r="1.8" fill="#1C0D2A"/>
+                <path d="M132 51.5C134 50 137 50 139 51.5" stroke="#1C0D2A" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Gentle smile -->
+                <path d="M138 71C139.8 71.5 141.5 70.5 142.2 69.5" stroke="#1C0D2A" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Hair curl peeking -->
+                <path d="M105 63C102 58 103 52 108 49" stroke="#1C0D2A" stroke-width="2.1" stroke-linecap="round"/>
+                <!-- Stylish Cap (deep plum purple!) -->
+                <path d="M102 53C102 36 118 28 133 32C138 33 141 37 141 42L155 44C157 44.5 156 47.5 153 48L103 53Z" fill="#391359"/>
+                <circle cx="120" cy="30" r="2.4" fill="#391359"/>
+              </g>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right: Editorial Brand Display + Intro Tagline + Feel The Vibes Button -->
+        <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+          <h1 class="font-display-en text-[54px] sm:text-[68px] text-[#391359] leading-[0.88] font-light tracking-tight select-none mb-4">
+            <span class="block">stary</span>
+            <span class="block italic text-[#391359]/95">store</span>
+          </h1>
+
+          <p class="text-[20px] sm:text-[22px] font-normal text-[#391359]/85 leading-relaxed max-w-[270px] mb-6" dir="rtl">
+            مساحة صغيرة في كون كبير، معمولة <span class="text-[#F44336] font-extrabold">بحب</span> بعيد عن دوشة الـ ai.
+          </p>
+
+          <!-- Hand-drawn Feel The Vibes Audio Pill -->
+          <button id="vibeToggleBtn" type="button" dir="ltr"
+            class="w-full max-w-[290px] h-[70px] rounded-full border-[1.8px] border-[#391359] bg-transparent px-5 flex items-center justify-between gap-4 cursor-pointer transition-all hover:bg-[#391359]/[0.04] active:scale-[0.98] focus:outline-none">
+            <div class="flex items-center gap-3">
+              <div class="w-6 h-6 flex items-center justify-center text-[#391359]">
+                <svg id="playSvg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M7 4.8C7 3.9 8 3.3 8.8 3.8L20.1 10.9C20.9 11.4 20.9 12.6 20.1 13.1L8.8 20.2C8 20.7 7 20.1 7 19.2V4.8Z"/>
+                </svg>
+                <svg id="pauseSvg" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor">
+                  <rect x="6" y="4" width="4.5" height="16" rx="2.2"/>
+                  <rect x="13.5" y="4" width="4.5" height="16" rx="2.2"/>
+                </svg>
+              </div>
+              <span class="font-handwritten text-[26px] font-bold text-[#391359] tracking-wide leading-none">
+                feel the vibes
+              </span>
+            </div>
+
+            <!-- Spinning Vinyl Record SVG -->
+            <svg id="vinylRecord" class="vinyl-spin w-[50px] h-[50px] shrink-0" viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="36" fill="#1C0D2A"/>
+              <path d="M18 28C22 18 33 14 44 16C48 17 44 24 38 24C32 24 26 28 24 33C22 37 16 33 18 28Z" fill="#F8EBD2"/>
+              <path d="M58 50C54 60 43 65 32 62C28 61 32 54 38 54C44 54 50 50 52 45C54 41 60 45 58 50Z" fill="#F8EBD2"/>
+              <circle cx="40" cy="40" r="10" fill="#F44336" stroke="#F8EBD2" stroke-width="2.2"/>
+              <circle cx="40" cy="40" r="2.5" fill="#F8EBD2"/>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Delicate Hand-drawn Divider -->
+    <div class="flex items-center justify-center gap-3 my-4 opacity-70">
+      <div class="h-[1.5px] w-24 sm:w-40 bg-[#391359] rounded-full"></div>
+      <svg class="w-4 h-4 text-[#F44336]" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2L14 9.5L21.5 12L14 14.5L12 22L10 14.5L2.5 12L10 9.5L12 2Z"/>
+      </svg>
+      <div class="h-[1.5px] w-24 sm:w-40 bg-[#391359] rounded-full"></div>
     </div>
 
-    <!-- ================= HERO / FEATURED PRODUCT SECTION ================= -->
-    <section id="featured-product" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start">
-
-      <!-- Product Visual Card (Left/Top) -->
-      <div class="lg:col-span-6">
-        <div class="bg-[#EFE9F2] rounded-[2rem] p-6 sm:p-10 shadow-card border border-plum/5 relative overflow-hidden">
-          
-          <!-- Subtle decorative background circles -->
-          <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-gold/10 blur-2xl pointer-events-none"></div>
-          <div class="absolute -bottom-16 -left-16 w-52 h-52 rounded-full bg-plum/5 blur-2xl pointer-events-none"></div>
-
-          <!-- Placeholder Badge letting owner know they can swap image -->
-          <div class="inline-flex items-center gap-1.5 bg-white/85 backdrop-blur-sm text-plum text-[11px] font-bold px-3 py-1.5 rounded-full shadow-sm mb-4">
-            <span class="w-1.5 h-1.5 rounded-full bg-gold"></span>
-            إصدار رقمي PDF قابل للطباعة والآيباد
-          </div>
-
-          <!-- Stylish Minimalist Digital Planner Cover Mockup (Replace with <img> later) -->
-          <div id="productImageWrapper" class="relative mx-auto max-w-[290px] sm:max-w-[320px] animate-float">
-            <div class="aspect-[3/4] rounded-2xl bg-gradient-to-br from-plum via-[#481B5B] to-plum-dark shadow-[0_22px_45px_-12px_rgba(59,19,76,0.45)] p-6 flex flex-col justify-between relative overflow-hidden border border-gold/25">
-              
-              <!-- Spine detail -->
-              <div class="absolute right-0 top-0 bottom-0 w-3 bg-black/20"></div>
-              <div class="absolute right-3 top-0 bottom-0 w-[1px] bg-white/10"></div>
-
-              <!-- Decorative Gold Frame -->
-              <div class="border border-gold/30 rounded-xl h-full p-5 flex flex-col items-center justify-between text-center relative">
-                <!-- Crescent & Stars Icon -->
-                <div class="pt-4">
-                  <svg class="w-16 h-16 text-gold mx-auto" viewBox="0 0 64 64" fill="currentColor">
-                    <path d="M40.5 11.2A21.5 21.5 0 1052.8 43a17.5 17.5 0 01-12.3-31.8z"/>
-                    <path d="M44 18l1.6 3.7L49.5 23l-3.9 1.3L44 28l-1.6-3.7L38.5 23l3.9-1.3L44 18z" opacity="0.9"/>
-                    <circle cx="51" cy="31" r="1.7" opacity="0.8"/>
-                  </svg>
-                </div>
-
-                <!-- Cover Typography -->
-                <div class="space-y-2">
-                  <p class="text-gold-light text-[11px] tracking-[0.2em] font-semibold">RAMADAN 2027</p>
-                  <h2 class="text-white text-2xl sm:text-3xl font-extrabold leading-snug">
-                    مخطط<br/>رمضان ٢٠٢٧
-                  </h2>
-                  <div class="w-12 h-[2px] bg-gold/60 mx-auto rounded-full my-2"></div>
-                  <p class="text-white/75 text-xs leading-relaxed">
-                    مساحتك الهادئة لتنظيم الورد اليومي، العادات، والأهداف الروحية
-                  </p>
-                </div>
-
-                <!-- Cover Bottom Tag -->
-                <div class="pb-1">
-                  <span class="text-[10px] text-gold/85 border border-gold/30 px-3 py-1 rounded-full">
-                    النسخة الرقمية الكاملة
-                  </span>
-                </div>
-              </div>
-            </div>
-            <!-- Soft floor shadow -->
-            <div class="w-3/4 h-4 bg-plum/20 blur-md rounded-full mx-auto mt-4"></div>
-          </div>
-
-          <!-- Helper note for swapping image later -->
-          <p class="text-center text-[11px] text-plum/45 mt-2">
-            (تصميم مبدئي — يمكنك استبداله بصورة الغلاف الحقيقية لاحقاً)
-          </p>
-        </div>
-
-        <!-- Preview Dot Indicators (matching reference gallery aesthetic) -->
-        <div class="flex items-center justify-center gap-2 mt-4">
-          <span class="w-6 h-2 rounded-full bg-plum"></span>
-          <span class="w-2 h-2 rounded-full bg-plum/25"></span>
-          <span class="w-2 h-2 rounded-full bg-plum/25"></span>
-        </div>
-
-        <!-- Quick Feature Pills -->
-        <div class="grid grid-cols-3 gap-2.5 mt-6">
-          <div class="bg-white rounded-2xl p-3 text-center shadow-soft border border-plum/5">
-            <div class="text-plum font-bold text-sm">30 يوم</div>
-            <div class="text-[11px] text-plum/60 mt-0.5">متابعة يومية</div>
-          </div>
-          <div class="bg-white rounded-2xl p-3 text-center shadow-soft border border-plum/5">
-            <div class="text-plum font-bold text-sm">PDF عالي الدقة</div>
-            <div class="text-[11px] text-plum/60 mt-0.5">جاهز للطباعة</div>
-          </div>
-          <div class="bg-white rounded-2xl p-3 text-center shadow-soft border border-plum/5">
-            <div class="text-plum font-bold text-sm">تسليم فوري</div>
-            <div class="text-[11px] text-plum/60 mt-0.5">عبر الإيميل</div>
-          </div>
-        </div>
+    <!-- ================= PRODUCTS SECTION ================= -->
+    <section id="products" class="py-12 scroll-mt-20">
+      <div class="text-center mb-10">
+        <h2 class="text-[32px] sm:text-[36px] font-extrabold text-[#391359]">
+          - المنتجات -
+        </h2>
+        <p class="text-[19px] font-light text-[#391359]/80 mt-1">
+          أفكار معمولة على رواقة، جاهزة توصلك فوراً
+        </p>
       </div>
 
-      <!-- Product Details & Classy Order Form (Right/Bottom) -->
-      <div id="order-section" class="lg:col-span-6 space-y-6">
-        
-        <!-- Title, Desc & Rating -->
-        <div>
-          <div class="inline-flex items-center gap-1.5 bg-gold-soft border border-gold/25 text-[#8A6A28] text-xs font-bold px-3 py-1 rounded-full mb-3">
-            ✨ متاح الآن — اختر طريقتك في الحصول عليه
-          </div>
-          <h1 id="productTitle" class="text-2xl sm:text-3xl font-extrabold text-plum leading-tight">
-            مخطط رمضان ٢٠٢٧
-          </h1>
-          
-          <!-- Price / Value label -->
-          <div class="flex items-center gap-3 mt-2.5">
-            <span class="text-lg font-extrabold text-emerald-700">متاح مجاناً</span>
-            <span class="text-xs text-plum/50">أو بمساهمة تقديرية اختيارية</span>
-          </div>
-
-          <!-- عدد اللي حصلوا على الملف (بيظهر لما الباك-إند يرجّع رقم حقيقي) -->
-          <div id="downloadsBadge" class="items-center gap-1.5 text-xs font-bold text-plum/70 mt-3" style="display:none">
-            <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M10 11a4 4 0 100-8 4 4 0 000 8zM21 20v-1a4 4 0 00-3-3.87M16 3.13A4 4 0 0119 7a4 4 0 01-3 3.87"/>
-            </svg>
-            <span id="downloadsText"></span>
-          </div>
-
-          <!-- تقييم المخطط (بيتعبّى من التقييمات الحقيقية فقط) -->
-          <div class="flex items-center gap-2 mt-2.5 flex-wrap">
-            <div id="ratingStars" class="flex items-center gap-0.5"></div>
-            <span id="ratingBadgeText" class="text-xs font-semibold text-plum/60">لسه مفيش تقييمات — كن أول واحد يقيّم المخطط</span>
-          </div>
-
-          <p id="productDesc" class="mt-4 text-sm sm:text-[15px] text-plum/80 leading-relaxed">
-            أكثر من مجرد جدول.. هو مساحة يومية لتنظيم وردك، أهدافك، ووقتك في رمضان بتصميم بسيط وجميل يرافقك طوال الشهر.
-          </p>
-        </div>
-
-        <!-- Classy Order Card -->
-        <div class="bg-white rounded-[1.75rem] p-5 sm:p-6 shadow-card border border-plum/8 space-y-5">
-          
-          <div>
-            <p class="text-sm font-bold text-plum mb-1">اختر طريقتك للحصول على المخطط</p>
-            <p class="text-xs text-plum/60 leading-relaxed">
-              هذا المخطط متاح للجميع مجاناً؛ وإن لمست فيه قيمة وجمالاً، يمكنك ترك المساهمة التي ترى أن التصميم يستحقها كدعم لاستمرار إنتاج المزيد من الأعمال الهادفة.
+      <!-- Featured Product Card -->
+      <div class="max-w-[340px] mx-auto">
+        <article class="group bg-[#F8EBD2] border-2 border-[#391359] rounded-3xl p-4 shadow-[5px_5px_0px_#391359] transition-all duration-300 hover:-translate-y-1 hover:shadow-[7px_7px_0px_#391359]">
+          <!-- Product Thumbnail Placeholder (1:1 Square) -->
+          <div id="cardCoverContainer" class="open-product-trigger relative w-full aspect-square bg-white rounded-2xl border border-[#391359]/15 flex items-center justify-center p-5 cursor-pointer overflow-hidden mb-4">
+            <span class="absolute top-3 right-3 z-10 px-3 py-1 rounded-full bg-[#F44336] text-[#F8EBD2] text-[14px] font-bold">
+              مجاني أو ادعمنا
+            </span>
+            <span id="cardImageCountBadge" class="absolute bottom-3 left-3 z-10 px-2.5 py-0.5 rounded-full bg-[#391359]/85 text-[#F8EBD2] text-[13px] font-bold">
+              1 / 3 صور
+            </span>
+            <img id="cardCoverImg" src="" alt="غلاف مخطط رمضان 2027" class="w-full h-full object-cover hidden" />
+            <p id="cardCoverFallback" class="text-[21px] font-normal text-[#391359] leading-relaxed text-center">
+              صورة الغلاف (1:1)
+              <br />
+              تضاف لاحقاً
             </p>
           </div>
-
-          <!-- Mode Selector Buttons (matching reference size selector feel) -->
-          <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="طريقة الطلب">
-            <button type="button" data-mode="free" onclick="selectMode('free')"
-              class="mode-btn py-3 px-2 rounded-2xl border-2 text-center transition flex flex-col items-center justify-center gap-0.5 active:scale-95">
-              <span class="text-xs sm:text-sm font-bold">مجاني</span>
-              <span class="text-[10px] opacity-75">0 ج.م</span>
-            </button>
-            <button type="button" data-mode="paid" onclick="selectMode('paid')"
-              class="mode-btn py-3 px-2 rounded-2xl border-2 text-center transition flex flex-col items-center justify-center gap-0.5 active:scale-95">
-              <span class="text-xs sm:text-sm font-bold">مساهمة حرة</span>
-              <span class="text-[10px] opacity-75">قدّر التصميم</span>
-            </button>
-            <button type="button" data-mode="gift" onclick="selectMode('gift')"
-              class="mode-btn py-3 px-2 rounded-2xl border-2 text-center transition flex flex-col items-center justify-center gap-0.5 active:scale-95">
-              <span class="text-xs sm:text-sm font-bold">إهداء لصديق</span>
-              <span class="text-[10px] opacity-75">مع رسالة خاصة</span>
-            </button>
+      <!-- Cover Gallery (1:1 Square Multi-Image Slider) -->
+      <div class="mb-5">
+        <div id="gallerySwipeArea" class="relative w-full aspect-square bg-white rounded-2xl border border-[#391359]/15 flex items-center justify-center overflow-hidden select-none">
+          <img id="modalGalleryImg" src="" alt="صورة المنتج" class="w-full h-full object-cover transition-opacity duration-200 hidden" />
+          <div id="modalGalleryFallback" class="p-6 text-center">
+            <p class="text-[24px] font-bold text-[#391359] mb-1" id="modalFallbackTitle">صورة الغلاف 1 (1:1)</p>
+            <p class="text-[16px] font-normal text-[#391359]/65">أضف روابط الصور في مصفوفة productImages</p>
           </div>
 
-          <!-- Dynamic Order Form -->
-          <form id="orderForm" onsubmit="handleSubmit(event)" class="space-y-4">
-            
-            <!-- Email -->
-            <div>
-              <label for="email" class="block text-xs font-bold text-plum mb-1.5">
-                البريد الإلكتروني <span class="text-rose-500">*</span>
-              </label>
-              <input id="email" name="email" type="email" required dir="ltr" placeholder="name@example.com"
-                class="w-full rounded-xl border border-plum/15 bg-cream/60 px-4 py-3 text-sm text-plum placeholder:text-plum/35 focus:outline-none focus:border-plum focus:ring-2 focus:ring-plum/15 transition text-right" />
-            </div>
-
-            <!-- Egyptian Phone Number -->
-            <div>
-              <label for="phone" class="block text-xs font-bold text-plum mb-1.5">
-                رقم الهاتف (مصر) <span class="text-rose-500">*</span>
-              </label>
-              <input id="phone" name="phone" type="tel" required dir="ltr" placeholder="01012345678"
-                class="w-full rounded-xl border border-plum/15 bg-cream/60 px-4 py-3 text-sm text-plum placeholder:text-plum/35 focus:outline-none focus:border-plum focus:ring-2 focus:ring-plum/15 transition text-right" />
-              <p class="text-[11px] text-plum/45 mt-1">للتواصل السريع فقط في حال تعذر وصول الإيميل.</p>
-            </div>
-
-            <!-- Gift Fields (Hidden unless mode === 'gift') -->
-            <div id="giftFields" class="hidden space-y-4 pt-1 border-t border-dashed border-plum/10">
-              <div>
-                <label for="toEmail" class="block text-xs font-bold text-plum mb-1.5">
-                  البريد الإلكتروني للمُهدى إليه <span class="text-rose-500">*</span>
-                </label>
-                <input id="toEmail" name="to" type="email" dir="ltr" placeholder="friend@example.com"
-                  class="w-full rounded-xl border border-plum/15 bg-cream/60 px-4 py-3 text-sm text-plum placeholder:text-plum/35 focus:outline-none focus:border-plum focus:ring-2 focus:ring-plum/15 transition text-right" />
-              </div>
-              <div>
-                <label for="giftMsg" class="block text-xs font-bold text-plum mb-1.5">
-                  رسالة إهداء لطيفة (اختياري)
-                </label>
-                <textarea id="giftMsg" name="msg" rows="2" placeholder="كل عام وأنت بخير، أتمنى لك رمضاناً مباركاً ومرتباً..."
-                  class="w-full rounded-xl border border-plum/15 bg-cream/60 px-4 py-3 text-sm text-plum placeholder:text-plum/35 focus:outline-none focus:border-plum focus:ring-2 focus:ring-plum/15 transition resize-none"></textarea>
-              </div>
-            </div>
-
-            <!-- Paid / Contribution Fields -->
-            <div id="paidFields" class="hidden space-y-4 pt-1 border-t border-dashed border-plum/10">
-              <div>
-                <label for="amount" class="block text-xs font-bold text-plum mb-1.5">
-                  قيمة المساهمة (جنيه مصري)
-                  <span id="amountOptionalHint" class="text-plum/45 font-normal hidden">— اختياري في الإهداء</span>
-                </label>
-                <!-- Quick Amount Chips -->
-                <div class="flex flex-wrap gap-2 mb-2.5">
-                  <button type="button" onclick="setAmount(30)" class="amount-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-plum/15 text-plum hover:bg-plum-soft transition">30 ج.م</button>
-                  <button type="button" onclick="setAmount(50)" class="amount-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-plum/15 text-plum hover:bg-plum-soft transition">50 ج.م</button>
-                  <button type="button" onclick="setAmount(100)" class="amount-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-plum/15 text-plum hover:bg-plum-soft transition">100 ج.م</button>
-                  <button type="button" onclick="setAmount(150)" class="amount-chip px-3.5 py-1.5 rounded-full text-xs font-bold border border-plum/15 text-plum hover:bg-plum-soft transition">150 ج.م</button>
-                </div>
-                <input id="amount" name="amount" type="number" min="0" step="1" placeholder="أو اكتب المبلغ الذي تراه مناسباً"
-                  oninput="toggleProofVisibility()"
-                  class="w-full rounded-xl border border-plum/15 bg-cream/60 px-4 py-3 text-sm text-plum placeholder:text-plum/35 focus:outline-none focus:border-plum focus:ring-2 focus:ring-plum/15 transition" />
-              </div>
-
-              <!-- Payment Proof Upload (shown when paid or gift with amount > 0) -->
-              <div id="proofSection" class="space-y-2">
-                <div class="bg-plum-soft/70 rounded-xl p-3 text-xs text-plum/85 leading-relaxed border border-plum/10">
-                  يمكنك التحويل عبر <strong>InstaPay</strong> أو <strong>Vodafone Cash</strong> على الرقم:
-                  <span class="font-bold dir-ltr inline-block mx-1 text-plum" dir="ltr">0100 000 0000</span>
-                  <span class="text-[11px] text-plum/55 block mt-0.5">(عدّل رقم التحويل من الكود قبل النشر)</span>
-                </div>
-
-                <label class="block text-xs font-bold text-plum">
-                  صورة إيصال التحويل (PNG / JPG / WebP) <span class="text-rose-500">*</span>
-                </label>
-                <label for="proofInput"
-                  class="flex flex-col items-center justify-center border-2 border-dashed border-plum/20 rounded-2xl p-5 cursor-pointer bg-cream/50 hover:bg-plum-soft/40 hover:border-plum/40 transition text-center">
-                  <svg class="w-7 h-7 text-plum/50 mb-1.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                  </svg>
-                  <span id="proofLabel" class="text-xs font-semibold text-plum/70">اضغط هنا لاختيار صورة الإيصال</span>
-                  <span class="text-[10px] text-plum/45 mt-0.5">بحد أقصى 4 ميجابايت</span>
-                  <input id="proofInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" onchange="handleProofChange(event)" />
-                </label>
-
-                <!-- Preview -->
-                <div id="proofPreviewWrap" class="hidden relative rounded-xl overflow-hidden border border-plum/10">
-                  <img id="proofPreviewImg" src="" alt="معاينة الإيصال" class="w-full max-h-48 object-contain bg-white p-2" />
-                  <button type="button" onclick="clearProof()"
-                    class="absolute top-2 left-2 bg-white/90 text-rose-600 rounded-full w-7 h-7 flex items-center justify-center shadow text-xs font-bold hover:bg-white">✕</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Submit Button -->
-            <button id="submitBtn" type="submit"
-              class="w-full py-3.5 px-6 rounded-2xl bg-plum text-white font-bold text-sm sm:text-base shadow-lg shadow-plum/20 hover:bg-plum-light active:scale-[0.99] transition flex items-center justify-center gap-2">
-              <span id="submitBtnText">احصل على المخطط مجاناً</span>
-              <svg id="submitSpinner" class="hidden w-5 h-5 animate-spin text-white" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-              </svg>
-            </button>
-          </form>
-
-          <!-- أزرار المشاركة -->
-          <div class="pt-4 border-t border-dashed border-plum/10">
-            <p class="text-xs font-bold text-plum mb-2.5">شارك المخطط مع حد محتاجه</p>
-            <div class="grid grid-cols-2 gap-2.5">
-              <button type="button" onclick="shareWhatsApp()"
-                class="py-2.5 px-3 rounded-2xl border border-plum/12 bg-white text-plum text-xs font-bold hover:bg-plum-soft active:scale-[0.98] transition flex items-center justify-center gap-2">
-                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M17.47 14.38c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.6-.92-2.19-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.09 3.2 5.07 4.49.71.3 1.26.48 1.69.62.71.22 1.36.19 1.87.12.57-.09 1.75-.72 2-1.41.25-.69.25-1.28.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.55 0-3.07-.42-4.4-1.2l-.32-.19-3.26.86.87-3.18-.2-.33a8.19 8.19 0 01-1.26-4.4c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.24-8.24 8.24z"/>
-                </svg>
-                واتساب
-              </button>
-              <button type="button" onclick="shareProduct()"
-                class="py-2.5 px-3 rounded-2xl border border-plum/12 bg-white text-plum text-xs font-bold hover:bg-plum-soft active:scale-[0.98] transition flex items-center justify-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.68 10.5l6.64-3.32M8.68 13.5l6.64 3.32M18 8a3 3 0 100-6 3 3 0 000 6zM6 15a3 3 0 100-6 3 3 0 000 6zM18 22a3 3 0 100-6 3 3 0 000 6z"/>
-                </svg>
-                مشاركة
-              </button>
-            </div>
-            <p class="text-[11px] text-plum/45 mt-2">على الموبايل بتفتح قائمة المشاركة (إنستجرام / واتساب)، وعلى الكمبيوتر بتنسخ الرابط والنبذة.</p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- ================= REVIEWS / SOCIAL PROOF ================= -->
-    <section id="reviews" class="mt-16 sm:mt-20">
-
-      <div class="flex items-end justify-between gap-3 mb-6 px-1">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-plum">تقييمات اللي حصلوا عليه</h2>
-          <p class="text-xs sm:text-sm text-plum/60 mt-0.5">كل تقييم هنا من حد استلم المخطط فعلاً</p>
-        </div>
-        <span id="reviewsCountPill" class="hidden text-xs font-bold text-plum bg-plum-soft px-3.5 py-1.5 rounded-full whitespace-nowrap"></span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
-
-        <!-- ملخص التقييم -->
-        <div class="lg:col-span-4 bg-white rounded-[1.75rem] p-5 sm:p-6 shadow-card border border-plum/8 flex flex-col items-center justify-center text-center">
-          <div id="reviewsAvgNumber" class="text-4xl font-extrabold text-plum leading-none">—</div>
-          <div id="reviewsAvgStars" class="flex items-center gap-1 mt-2"></div>
-          <p id="reviewsAvgLabel" class="text-xs text-plum/60 mt-2">لسه مفيش تقييمات</p>
-          <button type="button" onclick="scrollToReviewForm()"
-            class="mt-4 w-full py-2.5 rounded-2xl bg-plum-soft text-plum text-xs font-bold hover:bg-plum hover:text-white transition">
-            اكتب تقييمك
-          </button>
-        </div>
-
-        <!-- قائمة التقييمات -->
-        <div class="lg:col-span-8">
-          <div id="reviewsList" class="space-y-3"></div>
-
-          <div id="reviewsEmpty" class="bg-white rounded-3xl p-6 text-center border border-dashed border-plum/15">
-            <div class="w-11 h-11 rounded-full bg-gold-soft flex items-center justify-center mx-auto mb-2.5">
-              <svg class="w-5 h-5 text-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.176 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z"/></svg>
-            </div>
-            <p class="text-sm font-bold text-plum">لسه مفيش تقييمات</p>
-            <p class="text-xs text-plum/60 mt-1">لو حصلت على المخطط، قول رأيك في سطرين — رأيك بيساعد غيرك.</p>
-          </div>
-
-          <button id="reviewsMoreBtn" type="button" onclick="expandReviews()"
-            class="hidden w-full mt-3 py-3 rounded-2xl bg-white border border-plum/10 text-plum text-xs font-bold shadow-soft hover:bg-plum-soft transition"></button>
-        </div>
-      </div>
-
-      <!-- نموذج التقييم -->
-      <div id="reviewFormCard" class="mt-4 sm:mt-5 bg-white rounded-[1.75rem] p-5 sm:p-6 shadow-card border border-plum/8">
-        <p class="text-sm font-bold text-plum">قيّم المخطط</p>
-        <p class="text-xs text-plum/60 mt-1">رأيك يساعد اللي جاي بعدك، ويساعدنا نطوّر الإصدار الجاي.</p>
-
-        <form id="reviewForm" onsubmit="handleReviewSubmit(event)" class="mt-4 space-y-4">
-          <div>
-            <label for="reviewName" class="block text-xs font-bold text-plum mb-1.5">
-              اسمك <span class="text-rose-500">*</span>
-            </label>
-            <input id="reviewName" name="name" type="text" required maxlength="40" placeholder="مثال: أحمد م."
-              class="w-full rounded-xl border border-plum/15 bg-cream/60 px-4 py-3 text-sm text-plum placeholder:text-plum/35 focus:outline-none focus:border-plum focus:ring-2 focus:ring-plum/15 transition" />
-          </div>
-
-          <div>
-            <span class="block text-xs font-bold text-plum mb-1.5">تقييمك <span class="text-rose-500">*</span></span>
-            <div id="reviewStars" class="flex items-center gap-1.5" role="radiogroup" aria-label="التقييم بالنجوم">
-              <button type="button" data-value="1" onclick="setReviewRating(1)" aria-label="نجمة واحدة" class="review-star text-plum/15 hover:scale-110 active:scale-95 transition">
-                <svg class="w-8 h-8 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.176 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z"/></svg>
-              </button>
-              <button type="button" data-value="2" onclick="setReviewRating(2)" aria-label="نجمتين" class="review-star text-plum/15 hover:scale-110 active:scale-95 transition">
-                <svg class="w-8 h-8 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.176 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z"/></svg>
-              </button>
-              <button type="button" data-value="3" onclick="setReviewRating(3)" aria-label="تلات نجوم" class="review-star text-plum/15 hover:scale-110 active:scale-95 transition">
-                <svg class="w-8 h-8 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.176 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z"/></svg>
-              </button>
-              <button type="button" data-value="4" onclick="setReviewRating(4)" aria-label="أربع نجوم" class="review-star text-plum/15 hover:scale-110 active:scale-95 transition">
-                <svg class="w-8 h-8 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.176 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z"/></svg>
-              </button>
-              <button type="button" data-value="5" onclick="setReviewRating(5)" aria-label="خمس نجوم" class="review-star text-plum/15 hover:scale-110 active:scale-95 transition">
-                <svg class="w-8 h-8 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.176 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z"/></svg>
-              </button>
-            </div>
-            <p id="reviewStarsHint" class="text-[11px] text-plum/45 mt-1">اختار من ١ لـ ٥ نجوم</p>
-          </div>
-
-          <div>
-            <label for="reviewComment" class="block text-xs font-bold text-plum mb-1.5">تعليق (اختياري)</label>
-            <textarea id="reviewComment" name="comment" rows="3" maxlength="500" placeholder="إيه أكتر حاجة عجبتك؟ وإيه اللي ممكن يكون أحسن؟"
-              class="w-full rounded-xl border border-plum/15 bg-cream/60 px-4 py-3 text-sm text-plum placeholder:text-plum/35 focus:outline-none focus:border-plum focus:ring-2 focus:ring-plum/15 transition resize-none"></textarea>
-          </div>
-
-          <button id="reviewSubmitBtn" type="submit"
-            class="w-full py-3 px-6 rounded-2xl bg-plum text-white font-bold text-sm shadow-lg shadow-plum/20 hover:bg-plum-light active:scale-[0.99] transition flex items-center justify-center gap-2">
-            <span id="reviewSubmitText">ابعت التقييم</span>
-            <svg id="reviewSpinner" class="hidden w-5 h-5 animate-spin text-white" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+          <!-- Prev / Next Hand-drawn Arrow Buttons -->
+          <button id="galleryPrevBtn" type="button" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#F8EBD2]/90 border-2 border-[#391359] text-[#391359] flex items-center justify-center hover:bg-[#391359] hover:text-[#F8EBD2] transition-colors cursor-pointer" aria-label="الصورة السابقة">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18L15 12L9 6"/>
             </svg>
           </button>
-        </form>
+          <button id="galleryNextBtn" type="button" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#F8EBD2]/90 border-2 border-[#391359] text-[#391359] flex items-center justify-center hover:bg-[#391359] hover:text-[#F8EBD2] transition-colors cursor-pointer" aria-label="الصورة التالية">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18L9 12L15 6"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Indicator Dots & Thumbnails -->
+        <div id="galleryDots" class="flex items-center justify-center gap-2 mt-3"></div>
+        <div id="galleryThumbs" class="flex items-center justify-center gap-2.5 mt-2.5"></div>
+      </div>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- ================= UPCOMING PRODUCTS GRID (Inspired by reference store grid) ================= -->
-    <section id="upcoming-grid" class="mt-16 sm:mt-20">
-      <div class="flex items-center justify-between mb-6 px-1">
-        <div>
-          <h2 class="text-xl sm:text-2xl font-extrabold text-plum">قريباً في المتجر</h2>
-          <p class="text-xs sm:text-sm text-plum/60 mt-0.5">إصدارات جديدة نجهزها لكم بنفس الروح والبساطة</p>
-        </div>
-        <span class="text-xs font-bold text-plum bg-plum-soft px-3.5 py-1.5 rounded-full">المزيد قريباً</span>
+    <!-- ================= FAQ SECTION ================= -->
+    <section id="faq" class="py-12 scroll-mt-20 max-w-2xl mx-auto">
+      <div class="text-center mb-8">
+        <h2 class="text-[30px] sm:text-[34px] font-extrabold text-[#391359]">
+          الأسئلة الشائعة
+        </h2>
+        <p class="text-[18px] font-light text-[#391359]/80">
+          كل اللي ممكن يدور في بالك قبل ما تبدأ
+        </p>
       </div>
 
-      <div class="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-        
-        <!-- Card 1 -->
-        <div class="bg-white rounded-3xl overflow-hidden shadow-soft border border-plum/5 group hover:shadow-card transition flex flex-col">
-          <div class="aspect-square bg-[#F2ECF5] flex items-center justify-center relative p-6">
-            <span class="text-4xl opacity-80 group-hover:scale-110 transition">📖</span>
-            <span class="absolute bottom-3 left-3 w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-plum/60">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-              </svg>
-            </span>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="font-bold text-plum text-sm sm:text-base">دفتر تدبّر القرآن</h3>
-              <p class="text-xs text-plum/55 mt-1">مساحة للتأمل وكتابة الخواطر اليومية</p>
-            </div>
-            <div class="mt-3 text-xs font-bold text-gold">قريباً</div>
+      <div class="divide-y divide-[#391359]/20 border-t border-b border-[#391359]/20">
+        <!-- FAQ 1 -->
+        <div class="faq-item">
+          <button type="button" class="faq-trigger w-full py-4 flex items-center justify-between gap-4 text-right cursor-pointer focus:outline-none">
+            <span class="text-[21px] font-bold text-[#391359]">إزاي هستلم الملف بعد التحميل؟</span>
+            <svg class="w-6 h-6 shrink-0 text-[#F44336]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M5 12H19"/>
+              <path class="faq-plus-v" d="M12 5V19"/>
+            </svg>
+          </button>
+          <div class="faq-answer text-[19px] font-normal text-[#391359]/85 leading-relaxed">
+            بيوصلك على الإيميل فوراً أو عبر الواتساب كاحتياطي، جاهز للطباعة أو الاستخدام الديجيتال.
           </div>
         </div>
 
-        <!-- Card 2 -->
-        <div class="bg-white rounded-3xl overflow-hidden shadow-soft border border-plum/5 group hover:shadow-card transition flex flex-col">
-          <div class="aspect-square bg-[#F6F2EA] flex items-center justify-center relative p-6">
-            <span class="text-4xl opacity-80 group-hover:scale-110 transition">🗓️</span>
-            <span class="absolute bottom-3 left-3 w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-plum/60">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-              </svg>
-            </span>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="font-bold text-plum text-sm sm:text-base">مخطط العادات الأسبوعي</h3>
-              <p class="text-xs text-plum/55 mt-1">لبناء روتين هادئ ومستمر بعد رمضان</p>
-            </div>
-            <div class="mt-3 text-xs font-bold text-gold">قريباً</div>
+        <!-- FAQ 2 -->
+        <div class="faq-item">
+          <button type="button" class="faq-trigger w-full py-4 flex items-center justify-between gap-4 text-right cursor-pointer focus:outline-none">
+            <span class="text-[21px] font-bold text-[#391359]">هل المخطط فعلاً مجاني؟</span>
+            <svg class="w-6 h-6 shrink-0 text-[#F44336]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M5 12H19"/>
+              <path class="faq-plus-v" d="M12 5V19"/>
+            </svg>
+          </button>
+          <div class="faq-answer text-[19px] font-normal text-[#391359]/85 leading-relaxed">
+            أيوه تقدر تاخده مجاناً تماماً، والمساهمة اختيارية لو حابب تشجعنا نكمل.
           </div>
         </div>
 
-        <!-- Card 3 -->
-        <div class="bg-white rounded-3xl overflow-hidden shadow-soft border border-plum/5 group hover:shadow-card transition flex flex-col col-span-2 lg:col-span-1">
-          <div class="aspect-[2/1] lg:aspect-square bg-[#EFEAF3] flex items-center justify-center relative p-6">
-            <span class="text-4xl opacity-80 group-hover:scale-110 transition">✨</span>
-            <span class="absolute bottom-3 left-3 w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-plum/60">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
-              </svg>
-            </span>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between">
-            <div>
-              <h3 class="font-bold text-plum text-sm sm:text-base">بطاقات أذكار رقمية</h3>
-              <p class="text-xs text-plum/55 mt-1">خلفيات هاتف وتصاميم هادئة قابلة للطباعة</p>
-            </div>
-            <div class="mt-3 text-xs font-bold text-gold">قريباً</div>
+        <!-- FAQ 3 -->
+        <div class="faq-item">
+          <button type="button" class="faq-trigger w-full py-4 flex items-center justify-between gap-4 text-right cursor-pointer focus:outline-none">
+            <span class="text-[21px] font-bold text-[#391359]">إزاي أستخدم ملف الـ PDF على الآيباد أو الموبايل؟</span>
+            <svg class="w-6 h-6 shrink-0 text-[#F44336]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M5 12H19"/>
+              <path class="faq-plus-v" d="M12 5V19"/>
+            </svg>
+          </button>
+          <div class="faq-answer text-[19px] font-normal text-[#391359]/85 leading-relaxed">
+            تقدر تفتحه على أي تطبيق ملاحظات زي GoodNotes أو Notability أو تطبعه A4 بجودة عالية.
           </div>
         </div>
 
+        <!-- FAQ 4 -->
+        <div class="faq-item">
+          <button type="button" class="faq-trigger w-full py-4 flex items-center justify-between gap-4 text-right cursor-pointer focus:outline-none">
+            <span class="text-[21px] font-bold text-[#391359]">لو واجهت مشكلة في الاستلام أعمل إيه؟</span>
+            <svg class="w-6 h-6 shrink-0 text-[#F44336]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <path d="M5 12H19"/>
+              <path class="faq-plus-v" d="M12 5V19"/>
+            </svg>
+          </button>
+          <div class="faq-answer text-[19px] font-normal text-[#391359]/85 leading-relaxed">
+            كلمني مباشرة على واتساب أو إنستجرام وهبعتهولك بنفسي في أسرع وقت.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION (INLINE STORY) ================= -->
+    <section id="about" class="py-12 scroll-mt-20">
+      <div class="max-w-2xl mx-auto border-2 border-[#391359] rounded-[32px] p-6 sm:p-10 bg-[#EFE0C2]/40 relative overflow-hidden">
+        <h2 class="font-handwritten text-[42px] font-bold text-center text-[#391359] leading-none mb-4">
+          about stary
+        </h2>
+
+        <!-- Floating Hand-drawn SVGs: Mug + Laptop + Camera -->
+        <div class="relative w-full h-[185px] flex items-center justify-center mb-5 select-none" dir="ltr">
+          <!-- Coffee Mug -->
+          <svg class="anim-float-mug absolute top-2 left-4 sm:left-16 w-[60px] h-[60px]" viewBox="0 0 80 80" fill="none">
+            <path d="M22 24L27 56C28 60 36 62 45 60C54 58 58 54 58 49L53 19" stroke="#1C0D2A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="37.5" cy="21.5" rx="15.5" ry="5" transform="rotate(-8 37.5 21.5)" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="2.3"/>
+            <path d="M55 28C65 25 69 36 61 44C59 46 57 46 56 46" stroke="#1C0D2A" stroke-width="2.3" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Laptop -->
+          <svg class="anim-float-laptop w-[205px] h-[160px]" viewBox="0 0 260 200" fill="none">
+            <path d="M36 28L216 14L224 114L44 126L36 28Z" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M47 36L205 24L212 106L54 116L47 36Z" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M44 126L224 114L246 160C248 165 244 170 238 171L28 184C21 184 18 178 21 172L44 126Z" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M52 135L218 124L232 156L38 169L52 135Z" stroke="#1C0D2A" stroke-width="2.4" stroke-linejoin="round"/>
+            <path d="M46 147L224 135M42 158L228 146" stroke="#1C0D2A" stroke-width="2.1"/>
+            <path d="M74 134L68 167M98 132L95 165M122 130L121 163M146 129L147 161M170 127L174 159M194 126L201 158" stroke="#1C0D2A" stroke-width="2"/>
+          </svg>
+
+          <!-- Camera -->
+          <svg class="anim-float-camera absolute bottom-0 right-4 sm:right-16 w-[64px] h-[60px]" viewBox="0 0 80 72" fill="none">
+            <path d="M16 24L66 36L56 64L8 52L16 24Z" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M26 26L30 18L44 21L43 30" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="2.2" stroke-linejoin="round"/>
+            <circle cx="37" cy="44" r="10" fill="#F8EBD2" stroke="#1C0D2A" stroke-width="2.2"/>
+            <circle cx="37" cy="44" r="6" stroke="#F44336" stroke-width="1.8"/>
+          </svg>
+        </div>
+
+        <div class="text-center space-y-5 text-[22px] sm:text-[24px] leading-[1.65] font-bold text-[#391359] px-1">
+          <p>
+            في ليلة هادية، وأنا باصص للسما، سألت نفسي: ليه فيه أفكار بتنوّر جوانا وبعدين تنطفي من غير ما حد يشوفها؟
+          </p>
+          <p>
+            ومن هنا بدأت <span class="font-display-en italic font-medium text-[#391359]" dir="ltr">stary</span>.
+            مساحة صغيرة في كون كبير، بحط فيها حاجة معمولة
+            <span class="text-[#F44336] font-extrabold">بحب</span>،
+            يمكن توصلك في وقتها وتنوّرلك حتة من طريقك.
+          </p>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- ================= DEEP PLUM FOOTER (Inspired by reference) ================= -->
-  <footer id="footer-section" class="bg-plum text-white mt-auto">
-    <div class="max-w-4xl mx-auto px-5 pt-10 pb-8">
+  <!-- ================= CONTACT & FOOTER ================= -->
+  <footer id="contact" class="border-t border-[#391359]/15 py-10 px-5 text-center">
+    <div class="max-w-4xl mx-auto flex flex-col items-center gap-5">
+      <h3 class="text-[24px] font-bold text-[#391359]">خلينا على تواصل</h3>
 
-      <!-- Accordion Links -->
-      <div class="divide-y divide-white/15 border-b border-white/15">
-        
-        <div class="accordion-item">
-          <button type="button" onclick="toggleAccordion(this)" class="w-full py-4 flex items-center justify-between text-sm sm:text-base font-bold tracking-wide">
-            <span>عن المتجر</span>
-            <svg class="accordion-icon w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </button>
-          <div class="accordion-content">
-            <p class="text-xs sm:text-sm text-white/75 leading-relaxed pb-4">
-              مساحة إبداعية لتقديم مخططات ومنتجات رقمية بتصميمات هادئة وعملية تساعدك على تنظيم يومك وروحانياتك بكل بساطة.
-            </p>
-          </div>
-        </div>
+      <div class="flex items-center justify-center gap-5" dir="ltr">
+        <!-- WhatsApp -->
+        <a href="https://wa.link/annyzy" target="_blank" rel="noopener noreferrer"
+           class="anim-float-icon w-13 h-13 p-2.5 rounded-full border-2 border-[#391359] text-[#391359] hover:bg-[#391359] hover:text-[#F8EBD2] transition-colors" aria-label="WhatsApp">
+          <svg viewBox="0 0 60 60" fill="none" class="w-8 h-8">
+            <path d="M30 8C17.8 8 8 17.6 8 29.5C8 33.8 9.3 37.8 11.6 41.2L9 51L19.4 48.2C22.6 50 26.2 51 30 51C42.2 51 52 41.4 52 29.5C52 17.6 42.2 8 30 8Z" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M23.5 21.5C22.2 21.8 20.5 23.6 20.6 26C20.8 30.8 26.8 36.8 31.8 38.2C34 38.8 36.4 37.6 37.2 35.8C37.6 34.8 37 33.8 36 33.2L33.2 31.8C32.4 31.4 31.4 31.8 30.8 32.6L29.8 33.8C27.5 32.6 25.6 30.6 24.4 28.4L25.6 27.2C26.2 26.6 26.4 25.6 26 24.8L24.8 22.4C24.5 21.8 24 21.4 23.5 21.5Z" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round"/>
+          </svg>
+        </a>
 
-        <div class="accordion-item">
-          <button type="button" onclick="toggleAccordion(this)" class="w-full py-4 flex items-center justify-between text-sm sm:text-base font-bold tracking-wide">
-            <span>الأسئلة الشائعة</span>
-            <svg class="accordion-icon w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </button>
-          <div class="accordion-content">
-            <p class="text-xs sm:text-sm text-white/75 leading-relaxed pb-4">
-              الملف يصلك مباشرة على بريدك الإلكتروني بصيغة PDF عالية الدقة. إذا اخترت المساهمة التقديرية، سيتم إرسال الملف فور مراجعة صورة التحويل.
-            </p>
-          </div>
-        </div>
-
-        <div class="accordion-item">
-          <button type="button" onclick="toggleAccordion(this)" class="w-full py-4 flex items-center justify-between text-sm sm:text-base font-bold tracking-wide">
-            <span>تواصل معنا</span>
-            <svg class="accordion-icon w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-            </svg>
-          </button>
-          <div class="accordion-content">
-            <p class="text-xs sm:text-sm text-white/75 leading-relaxed pb-4">
-              يسعدنا تواصلك عبر رسائل إنستغرام أو تيك توك في أي وقت لأي استفسار أو اقتراح.
-            </p>
-          </div>
-        </div>
-
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/_1stary?knvt=Y215ZmZrdG9wOWJr" target="_blank" rel="noopener noreferrer"
+           class="anim-float-icon w-13 h-13 p-2.5 rounded-full border-2 border-[#391359] text-[#391359] hover:bg-[#391359] hover:text-[#F8EBD2] transition-colors" style="animation-delay: 0.4s" aria-label="Instagram">
+          <svg viewBox="0 0 60 60" fill="none" class="w-8 h-8">
+            <rect x="10" y="10" width="40" height="40" rx="12" stroke="currentColor" stroke-width="2.6"/>
+            <circle cx="30" cy="30" r="9.5" stroke="currentColor" stroke-width="2.6"/>
+            <circle cx="42" cy="18.5" r="2.6" fill="currentColor"/>
+          </svg>
+        </a>
       </div>
 
-      <!-- Social Media Icons -->
-      <div class="mt-8 text-center">
-        <p class="text-xs font-bold tracking-widest text-white/80 mb-4">تابعنا على</p>
-        <div class="flex items-center justify-center gap-3">
-          <a href="#" aria-label="Instagram"
-            class="w-11 h-11 rounded-full border border-white/40 flex items-center justify-center hover:bg-white hover:text-plum transition">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <rect x="3" y="3" width="18" height="18" rx="5"/>
-              <circle cx="12" cy="12" r="4"/>
-              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
-            </svg>
-          </a>
-          <a href="#" aria-label="TikTok"
-            class="w-11 h-11 rounded-full border border-white/40 flex items-center justify-center hover:bg-white hover:text-plum transition">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
-            </svg>
-          </a>
-        </div>
-      </div>
+      <p class="text-[18px] font-normal text-[#391359]/80">
+        صُنع <span class="text-[#F44336] font-bold">بحب</span> في <span class="font-display-en italic">stary store</span>
+      </p>
 
-      <!-- Copyright & Payment Badges -->
-      <div class="mt-8 pt-6 border-t border-white/10 text-center space-y-4">
-        <p class="text-xs text-white/65">© 2027 جميع الحقوق محفوظة لمتجر مخطط رمضان</p>
-        <div class="flex flex-wrap items-center justify-center gap-2.5">
-          <span class="bg-white text-plum text-[11px] font-extrabold px-3 py-1 rounded-lg">InstaPay</span>
-          <span class="bg-white text-[#E60000] text-[11px] font-extrabold px-3 py-1 rounded-lg">Vodafone Cash</span>
-          <span class="bg-white/15 text-white text-[11px] font-semibold px-3 py-1 rounded-lg border border-white/20">تسليم رقمي فوري</span>
-        </div>
-      </div>
-
+      <a href="#top" class="inline-flex items-center gap-1.5 text-[16px] font-bold text-[#391359]/75 hover:text-[#F44336] transition-colors">
+        <span>رجوع لفوق</span>
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 19V5M5 12L12 5L19 12"/>
+        </svg>
+      </a>
     </div>
   </footer>
 
-  <!-- ================= TOAST NOTIFICATION (Replaces alert) ================= -->
-  <div id="toast" class="fixed bottom-5 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-sm z-50 translate-y-24 opacity-0 pointer-events-none">
-    <div id="toastInner" class="bg-plum text-white rounded-2xl px-4 py-3.5 shadow-xl flex items-start gap-3 border border-white/10">
-      <span id="toastIcon" class="text-lg leading-none mt-0.5">✓</span>
-      <p id="toastMessage" class="text-xs sm:text-sm leading-relaxed font-medium"></p>
+  <!-- ================= ABOUT MODAL ================= -->
+  <div id="aboutModal" class="overlay-panel" aria-hidden="true">
+    <div class="overlay-sheet p-6 sm:p-8 relative">
+      <button id="closeAboutBtn" type="button" class="absolute top-5 left-5 p-2 text-[#F44336] hover:scale-110 transition-transform cursor-pointer" aria-label="إغلاق">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+          <path d="M5 5L19 19M19 5L5 19"/>
+        </svg>
+      </button>
+
+      <h2 class="font-handwritten text-[40px] font-bold text-center text-[#391359] mb-4">
+        about stary
+      </h2>
+
+      <div class="text-center space-y-5 text-[22px] leading-[1.65] font-bold text-[#391359] py-2">
+        <p>
+          في ليلة هادية، وأنا باصص للسما، سألت نفسي: ليه فيه أفكار بتنوّر جوانا وبعدين تنطفي من غير ما حد يشوفها؟
+        </p>
+        <p>
+          ومن هنا بدأت <span class="font-display-en italic font-medium" dir="ltr">stary</span>.
+          مساحة صغيرة في كون كبير، بحط فيها حاجة معمولة
+          <span class="text-[#F44336] font-extrabold">بحب</span>،
+          يمكن توصلك في وقتها وتنوّرلك حتة من طريقك.
+        </p>
+      </div>
+
+      <div class="mt-6 flex justify-center gap-4" dir="ltr">
+        <a href="https://wa.link/annyzy" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-full border-2 border-[#391359] text-[#391359] font-bold hover:bg-[#391359] hover:text-[#F8EBD2] transition-colors">
+          WhatsApp
+        </a>
+        <a href="https://www.instagram.com/_1stary?knvt=Y215ZmZrdG9wOWJr" target="_blank" rel="noopener noreferrer" class="px-5 py-2 rounded-full border-2 border-[#391359] text-[#391359] font-bold hover:bg-[#391359] hover:text-[#F8EBD2] transition-colors">
+          Instagram
+        </a>
+      </div>
     </div>
   </div>
 
-  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <!-- ================= PRODUCT MODAL (مخطط رمضان 2027) ================= -->
+  <div id="productModal" class="overlay-panel" aria-hidden="true">
+    <div class="overlay-sheet p-5 sm:p-7 relative">
+      <button id="closeProductBtn" type="button" class="absolute top-4 left-4 z-10 p-2 rounded-full bg-[#F8EBD2]/90 text-[#F44336] hover:scale-110 transition-transform cursor-pointer" aria-label="إغلاق">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+          <path d="M5 5L19 19M19 5L5 19"/>
+        </svg>
+      </button>
+
+      <!-- Cover Placeholder -->
+      <div class="w-full aspect-[4/3.2] bg-white rounded-2xl border border-[#391359]/15 flex items-center justify-center p-5 mb-5">
+        <p class="text-[24px] font-normal text-[#391359] text-center">
+          صورة الغلاف تضاف لاحقاً
+        </p>
+      </div>
+
+      <h2 class="text-[32px] font-extrabold text-[#F44336] leading-tight mb-2">
+        مخطط رمضان 2027
+      </h2>
+
+      <p class="text-[19px] font-normal text-[#391359] leading-[1.6] mb-3">
+        مش مجرد PDF ، دي رحلة كتبتها عشان تطلعك من الحيرة بعيد عن دوشة الـ ai
+      </p>
+
+      <div class="mb-5">
+        <span class="inline-block border-[1.6px] border-[#391359] rounded-full px-4 py-1 text-[16px] font-bold text-[#391359]">
+          جاهز للطباعه او ديجيتال pdf
+        </span>
+      </div>
+
+      <!-- Contribution Selector -->
+      <div class="grid grid-cols-5 gap-2 mb-3">
+        <button type="button" data-amount="0" class="amount-btn selected h-12 text-[17px] font-bold cursor-pointer">مجاناً</button>
+        <button type="button" data-amount="10" class="amount-btn h-12 text-[18px] font-bold cursor-pointer">10</button>
+        <button type="button" data-amount="30" class="amount-btn h-12 text-[18px] font-bold cursor-pointer">30</button>
+        <button type="button" data-amount="50" class="amount-btn h-12 text-[18px] font-bold cursor-pointer">50</button>
+        <button type="button" data-amount="100" class="amount-btn h-12 text-[18px] font-bold cursor-pointer">100</button>
+      </div>
+
+      <input
+        id="customAmountInput"
+        type="number"
+        min="1"
+        placeholder="اكتر او اقل؟ اكتب المبلغ"
+        class="w-full h-11 rounded-xl px-4 text-center text-[18px] font-bold text-[#F44336] placeholder-[#F44336]/80 bg-transparent border-[1.8px] border-[#391359] focus:outline-none focus:border-[#F44336] mb-2"
+      />
+
+      <p class="text-center text-[17px] font-light text-[#391359] mb-5">
+        أي مساهمه منك ولو بسيطه بتشجعني إني أكمل.
+      </p>
+
+      <form id="orderForm" class="space-y-4" novalidate>
+        <div>
+          <input id="emailInput" type="email" dir="ltr" required placeholder="abc@gmail.com"
+            class="w-full h-12 rounded-full border-[1.6px] border-[#F44336] bg-transparent px-5 text-left text-[16px] text-[#391359] placeholder-[#391359]/60 focus:outline-none focus:ring-2 focus:ring-[#F44336]/20" />
+          <p class="mt-1 text-center text-[15px] font-light text-[#391359]">هيوصلك عليه الملف تلقائي</p>
+        </div>
+
+        <div>
+          <input id="phoneInput" type="tel" dir="ltr" required placeholder="010xxxxxxxx"
+            class="w-full h-12 rounded-full border-[1.6px] border-[#F44336] bg-transparent px-5 text-left text-[16px] text-[#391359] placeholder-[#391359]/60 focus:outline-none focus:ring-2 focus:ring-[#F44336]/20" />
+          <p class="mt-1 text-center text-[15px] font-light text-[#391359]">احتياطي في حالة لم يصلك الملف</p>
+        </div>
+
+        <!-- CONDITIONAL PAYMENT SECTION (Hidden when 0 / Free) -->
+        <div id="paymentSection" class="payment-reveal space-y-3">
+          <div class="rounded-2xl border-[1.8px] border-[#391359] p-4 bg-[#391359]/[0.03] space-y-3">
+            <h4 class="text-center text-[19px] font-bold text-[#391359]">
+              طرق التحويل (<span id="selectedAmountLabel" class="text-[#F44336]">10</span> جنيه)
+            </h4>
+
+            <div class="flex items-center justify-between gap-2 bg-[#F8EBD2] border border-[#391359]/30 rounded-xl px-3.5 py-2.5">
+              <div>
+                <span class="block text-[14px] font-bold text-[#391359]">فودافون كاش</span>
+                <span dir="ltr" class="text-[16px] font-bold text-[#F44336]">01043326617</span>
+              </div>
+              <button id="copyVodafoneBtn" type="button" class="px-3.5 py-1.5 rounded-full bg-[#391359] text-[#F8EBD2] text-[14px] font-bold cursor-pointer">
+                نسخ الرقم
+              </button>
+            </div>
+
+            <a href="https://ipn.eg/C/Q/serdab/instapay?ISIGN=23052603MEQCICcsdAP+ESpaalTqGnwm9A28cQVA86Kn6RdvINcQkF4SAiBtC4lFGSUcjTh7wHJJqifw9oCEvzl2jEy3nbJ1t2u/AA=="
+               target="_blank" rel="noopener noreferrer"
+               class="w-full flex items-center justify-between bg-[#F8EBD2] border border-[#391359]/30 rounded-xl px-3.5 py-2.5 hover:border-[#F44336] transition-colors">
+              <span class="text-[16px] font-bold text-[#391359]">الدفع عبر إنستا باي (InstaPay)</span>
+              <span class="px-3 py-1 rounded-full bg-[#F44336] text-[#F8EBD2] text-[14px] font-bold">افتح الرابط</span>
+            </a>
+          </div>
+
+          <input id="receiptInput" type="file" accept="image/*" class="hidden" />
+          <button id="uploadReceiptBtn" type="button" class="w-full h-12 rounded-full border-[1.6px] border-[#F44336] bg-transparent px-4 text-[17px] font-bold text-[#391359] hover:bg-[#F44336]/10 transition-colors cursor-pointer truncate">
+            إرفاق صورة التحويل هنا ضرورية
+          </button>
+        </div>
+
+        <button id="submitOrderBtn" type="submit" class="w-full h-13 py-3 rounded-full bg-[#391359] text-[#F8EBD2] text-[20px] font-bold hover:bg-[#F44336] transition-colors cursor-pointer">
+          تحميل المخطط مجاناً
+        </button>
+
+        <!-- FUTURE GUMROAD INTEGRATION PLACEHOLDER:
+        Replace or wrap the submit action above with your Gumroad overlay/link when ready:
+        <a href="https://YOUR_STORE.gumroad.com/l/YOUR_PRODUCT" class="gumroad-button ...">احصل عليه عبر Gumroad</a>
+        -->
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Box -->
+  <div id="toastBox" role="status" aria-live="polite"></div>
+
   <script>
-    /**
-     * Configuration for Google Apps Script Backend.
-     * ضع رابط النشر (Web App URL) الخاص بك هنا ليعمل الموقع مباشرة مع جوجل شيت.
-     * طالما الرابط فارغ، سيعمل الموقع في وضع المعاينة التفاعلية.
-     */
-    const CONFIG = {
-      SCRIPT_URL: '',            // ← حط هنا رابط النشر (Web App URL). طالما فاضي، الصفحة شغالة في وضع المعاينة
-      PRODUCT_ID: 'ramadan',
-      PRODUCT_TITLE: 'مخطط رمضان ٢٠٢٧',
-      PRODUCT_DESC: 'مساحة يومية لتنظيم وردك وأهدافك ووقتك في رمضان بتصميم هادئ وعملي.',
-      SITE_URL: 'https://lotusdesignsa200-commits.github.io/ramadan-planner-store/',  // رابط الموقع بعد النشر — بتاع أزرار المشاركة
-      REVIEWS_PAGE: 4            // كام تقييم يظهروا قبل زر "شوف باقي التقييمات"
-    };
+    // ================= PRODUCT COVER GALLERY (1:1 SQUARE) =================
+    // عدّل المصفوفة دي وأضف روابط صورك المربعة (1:1) هنا بسهولة
+    const productImages = [
+      {
+        src: '', // مثال: 'images/cover-1.jpg' أو رابط خارجي
+        label: 'صورة الغلاف 1 (1:1)'
+      },
+      {
+        src: '', // مثال: 'images/cover-2.jpg'
+        label: 'صورة داخلية 2 (1:1)'
+      },
+      {
+        src: '', // مثال: 'images/cover-3.jpg'
+        label: 'صورة داخلية 3 (1:1)'
+      }
+    ];
 
-    let currentMode = 'free';
-    let proofBase64 = '';
+    let currentSlideIndex = 0;
+    const cardCoverImg = document.getElementById('cardCoverImg');
+    const cardCoverFallback = document.getElementById('cardCoverFallback');
+    const cardImageCountBadge = document.getElementById('cardImageCountBadge');
+    const modalGalleryImg = document.getElementById('modalGalleryImg');
+    const modalGalleryFallback = document.getElementById('modalGalleryFallback');
+    const modalFallbackTitle = document.getElementById('modalFallbackTitle');
+    const galleryDots = document.getElementById('galleryDots');
+    const galleryThumbs = document.getElementById('galleryThumbs');
+    const gallerySwipeArea = document.getElementById('gallerySwipeArea');
 
-    // Initialize UI on load
-    window.addEventListener('DOMContentLoaded', () => {
-      selectMode('free');
-      initReviewStars();
-      fetchStoreData();
+    function renderGallery() {
+      const slide = productImages[currentSlideIndex];
+      cardImageCountBadge.textContent = `1 / ${productImages.length} صور`;
+
+      // Update Card Preview (always uses first image)
+      if (productImages[0] && productImages[0].src) {
+        cardCoverImg.src = productImages[0].src;
+        cardCoverImg.classList.remove('hidden');
+        cardCoverFallback.classList.add('hidden');
+      } else {
+        cardCoverImg.classList.add('hidden');
+        cardCoverFallback.classList.remove('hidden');
+      }
+
+      // Update Modal Gallery Active Slide
+      if (slide && slide.src) {
+        modalGalleryImg.src = slide.src;
+        modalGalleryImg.classList.remove('hidden');
+        modalGalleryFallback.classList.add('hidden');
+      } else {
+        modalGalleryImg.classList.add('hidden');
+        modalGalleryFallback.classList.remove('hidden');
+        modalFallbackTitle.textContent = slide ? slide.label : 'صورة الغلاف (1:1)';
+      }
+
+      // Render Dots
+      galleryDots.innerHTML = '';
+      galleryThumbs.innerHTML = '';
+      productImages.forEach((item, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = `h-2.5 rounded-full transition-all cursor-pointer ${idx === currentSlideIndex ? 'w-7 bg-[#F44336]' : 'w-2.5 bg-[#391359]/30 hover:bg-[#391359]/60'}`;
+        dot.setAttribute('aria-label', `صورة ${idx + 1}`);
+        dot.addEventListener('click', () => { currentSlideIndex = idx; renderGallery(); });
+        galleryDots.appendChild(dot);
+
+        const thumb = document.createElement('button');
+        thumb.type = 'button';
+        thumb.className = `w-14 h-14 rounded-xl border-2 overflow-hidden flex items-center justify-center text-[12px] font-bold transition-all cursor-pointer ${idx === currentSlideIndex ? 'border-[#F44336] scale-105' : 'border-[#391359]/25 opacity-75 hover:opacity-100'}`;
+        if (item.src) {
+          thumb.innerHTML = `<img src="${item.src}" alt="${item.label}" class="w-full h-full object-cover" />`;
+        } else {
+          thumb.classList.add('bg-white', 'text-[#391359]');
+          thumb.textContent = idx + 1;
+        }
+        thumb.addEventListener('click', () => { currentSlideIndex = idx; renderGallery(); });
+        galleryThumbs.appendChild(thumb);
+      });
+    }
+
+    document.getElementById('galleryPrevBtn').addEventListener('click', () => {
+      currentSlideIndex = (currentSlideIndex - 1 + productImages.length) % productImages.length;
+      renderGallery();
+    });
+    document.getElementById('galleryNextBtn').addEventListener('click', () => {
+      currentSlideIndex = (currentSlideIndex + 1) % productImages.length;
+      renderGallery();
     });
 
-    /* ============================================================
-       بيانات المتجر من Apps Script: عدد التحميلات + التقييمات
-       ============================================================ */
-    let allReviews = [];
-    let reviewsShown = 0;
-    let reviewRating = 0;
-
-    const fmtNum = (n) => Number(n || 0).toLocaleString('ar-EG');
-    const fmtAvg = (n) => Number(n || 0).toLocaleString('ar-EG', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-
-    function starSvg(filled) {
-      return '<svg class="w-4 h-4 fill-current ' + (filled ? 'text-gold' : 'text-plum/15') + '" viewBox="0 0 20 20" aria-hidden="true"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.286 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.176 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.286-3.957a1 1 0 00-.364-1.118L2.05 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.299-3.957z"/></svg>';
-    }
-
-    function starsMarkup(value) {
-      const rounded = Math.round(Number(value) || 0);
-      let out = '';
-      for (let i = 1; i <= 5; i++) out += starSvg(i <= rounded);
-      return out;
-    }
-
-    async function fetchStoreData() {
-      if (!CONFIG.SCRIPT_URL) {
-        renderDownloads(0);
-        renderReviewsSummary(0, 0);
-        renderReviews();
-        return;
-      }
-      try {
-        const res = await fetch(CONFIG.SCRIPT_URL, { method: 'GET' });
-        const list = await res.json();
-        const product = Array.isArray(list) ? list.find(p => p.id === CONFIG.PRODUCT_ID) : null;
-        if (!product) return;
-
-        if (product.name) document.getElementById('productTitle').textContent = product.name;
-        if (product.desc) document.getElementById('productDesc').textContent = product.desc;
-
-        allReviews = Array.isArray(product.reviews)
-          ? product.reviews.filter(r => r && Number(r.rating) >= 1)
-          : [];
-
-        renderDownloads(Number(product.downloads) || 0);
-        renderReviewsSummary(Number(product.avgRating) || 0, allReviews.length);
-        renderReviews();
-      } catch (err) {
-        console.warn('تعذر جلب بيانات المنتج:', err);
-      }
-    }
-
-    // صياغة عدد اللي حصلوا على الملف بالعربي السليم
-    function downloadsLabel(n) {
-      if (n === 1) return 'حصل عليه شخص واحد';
-      if (n === 2) return 'حصل عليه شخصين';
-      if (n <= 10) return 'حصل عليه ' + fmtNum(n) + ' أشخاص';
-      return 'حصل عليه ' + fmtNum(n) + ' شخص';
-    }
-
-    function renderDownloads(n) {
-      const badge = document.getElementById('downloadsBadge');
-      if (!badge) return;
-      if (!n || n < 1) {
-        badge.style.display = 'none';
-        return;
-      }
-      document.getElementById('downloadsText').textContent = downloadsLabel(n);
-      badge.style.display = 'inline-flex';
-    }
-
-    function renderReviewsSummary(avg, count) {
-      const num = document.getElementById('reviewsAvgNumber');
-      const stars = document.getElementById('reviewsAvgStars');
-      const label = document.getElementById('reviewsAvgLabel');
-      const pill = document.getElementById('reviewsCountPill');
-      const badgeStars = document.getElementById('ratingStars');
-      const badgeText = document.getElementById('ratingBadgeText');
-
-      if (count > 0) {
-        num.textContent = fmtAvg(avg);
-        stars.innerHTML = starsMarkup(avg);
-        label.textContent = count === 1 ? 'من تقييم واحد' : 'من ' + fmtNum(count) + ' تقييم';
-        pill.textContent = fmtNum(count) + ' تقييم';
-        pill.classList.remove('hidden');
-        if (badgeStars) badgeStars.innerHTML = starsMarkup(avg);
-        if (badgeText) badgeText.textContent = '(' + fmtAvg(avg) + ' / ٥) • ' + fmtNum(count) + ' تقييم';
-      } else {
-        num.textContent = '—';
-        stars.innerHTML = '';
-        label.textContent = 'لسه مفيش تقييمات';
-        pill.classList.add('hidden');
-        if (badgeStars) badgeStars.innerHTML = starsMarkup(0);
-        if (badgeText) badgeText.textContent = 'لسه مفيش تقييمات — كن أول واحد يقيّم المخطط';
-      }
-    }
-
-    function formatReviewDate(value) {
-      if (!value) return '';
-      const d = new Date(value);
-      if (isNaN(d.getTime())) return String(value);
-      try {
-        return d.toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
-      } catch (e) {
-        return d.toISOString().slice(0, 10);
-      }
-    }
-
-    // كارت تقييم — المحتوى بيتحط كـ textContent عشان أي كلام من الشيت مايتنفذش كـ HTML
-    function reviewCard(r) {
-      const card = document.createElement('div');
-      card.className = 'bg-white rounded-3xl p-4 sm:p-5 shadow-soft border border-plum/5';
-
-      const head = document.createElement('div');
-      head.className = 'flex items-start justify-between gap-3';
-
-      const who = document.createElement('div');
-      who.className = 'flex items-center gap-2.5 min-w-0';
-
-      const avatar = document.createElement('span');
-      avatar.className = 'w-9 h-9 rounded-full bg-plum-soft text-plum font-extrabold text-sm flex items-center justify-center shrink-0';
-      avatar.textContent = String(r.name || '؟').trim().charAt(0) || '؟';
-
-      const meta = document.createElement('div');
-      meta.className = 'min-w-0';
-      const nameEl = document.createElement('p');
-      nameEl.className = 'text-sm font-bold text-plum truncate';
-      nameEl.textContent = String(r.name || 'زائر');
-      const dateEl = document.createElement('p');
-      dateEl.className = 'text-[11px] text-plum/50';
-      dateEl.textContent = formatReviewDate(r.date);
-      meta.appendChild(nameEl);
-      meta.appendChild(dateEl);
-
-      who.appendChild(avatar);
-      who.appendChild(meta);
-
-      const stars = document.createElement('div');
-      stars.className = 'flex items-center gap-0.5 shrink-0';
-      stars.innerHTML = starsMarkup(r.rating);
-
-      head.appendChild(who);
-      head.appendChild(stars);
-      card.appendChild(head);
-
-      const comment = String(r.comment || '').trim();
-      if (comment) {
-        const p = document.createElement('p');
-        p.className = 'text-xs sm:text-sm text-plum/80 leading-relaxed mt-2.5 whitespace-pre-line';
-        p.textContent = comment;
-        card.appendChild(p);
-      }
-      return card;
-    }
-
-    function renderReviews() {
-      const list = document.getElementById('reviewsList');
-      const empty = document.getElementById('reviewsEmpty');
-      if (!list) return;
-      list.innerHTML = '';
-
-      if (!allReviews.length) {
-        empty.classList.remove('hidden');
-        updateMoreBtn();
-        return;
-      }
-      empty.classList.add('hidden');
-      reviewsShown = Math.min(CONFIG.REVIEWS_PAGE, allReviews.length);
-      paintReviews();
-    }
-
-    function paintReviews() {
-      const list = document.getElementById('reviewsList');
-      list.innerHTML = '';
-      allReviews.slice(0, reviewsShown).forEach(r => list.appendChild(reviewCard(r)));
-      updateMoreBtn();
-    }
-
-    function expandReviews() {
-      reviewsShown = Math.min(reviewsShown + CONFIG.REVIEWS_PAGE, allReviews.length);
-      paintReviews();
-    }
-
-    function updateMoreBtn() {
-      const moreBtn = document.getElementById('reviewsMoreBtn');
-      if (!moreBtn) return;
-      const remaining = allReviews.length - reviewsShown;
-      if (remaining > 0) {
-        moreBtn.textContent = 'شوف باقي التقييمات (' + fmtNum(remaining) + ')';
-        moreBtn.classList.remove('hidden');
-      } else {
-        moreBtn.classList.add('hidden');
-      }
-    }
-
-    function scrollToReviewForm() {
-      document.getElementById('reviewFormCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => document.getElementById('reviewName').focus(), 400);
-    }
-
-    /* ---------- نموذج التقييم ---------- */
-    function setReviewRating(n) {
-      reviewRating = n;
-      document.querySelectorAll('#reviewStars .review-star').forEach(btn => {
-        const v = Number(btn.dataset.value);
-        btn.classList.toggle('text-gold', v <= n);
-        btn.classList.toggle('text-plum/15', v > n);
-      });
-      const hint = document.getElementById('reviewStarsHint');
-      if (hint) hint.textContent = n ? 'اخترت ' + fmtNum(n) + ' من ٥' : 'اختار من ١ لـ ٥ نجوم';
-    }
-
-    function initReviewStars() {
-      setReviewRating(0);
-    }
-
-    function setReviewLoading(isLoading) {
-      const btn = document.getElementById('reviewSubmitBtn');
-      const spinner = document.getElementById('reviewSpinner');
-      btn.disabled = isLoading;
-      btn.classList.toggle('opacity-80', isLoading);
-      spinner.classList.toggle('hidden', !isLoading);
-    }
-
-    async function handleReviewSubmit(event) {
-      event.preventDefault();
-
-      const name = document.getElementById('reviewName').value.trim();
-      const comment = document.getElementById('reviewComment').value.trim();
-
-      if (!name) {
-        showToast('اكتب اسمك الأول.', 'error');
-        return;
-      }
-      if (!reviewRating) {
-        showToast('اختار عدد النجوم الأول.', 'error');
-        return;
-      }
-
-      const payload = {
-        action: 'review',
-        product: CONFIG.PRODUCT_ID,
-        name: name,
-        rating: reviewRating,
-        comment: comment
-      };
-
-      if (!CONFIG.SCRIPT_URL) {
-        showToast('وضع المعاينة: التقييم مش هيتحفظ. اربط رابط الباك-إند (SCRIPT_URL) الأول.', 'error');
-        return;
-      }
-
-      setReviewLoading(true);
-      try {
-        const res = await fetch(CONFIG.SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-
-        if (data.ok) {
-          showToast(data.message || 'شكراً لتقييمك!', 'success');
-          allReviews.unshift({
-            date: new Date().toISOString().slice(0, 10),
-            name: name,
-            rating: reviewRating,
-            comment: comment
-          });
-          const total = allReviews.length;
-          const avg = allReviews.reduce((sum, r) => sum + Number(r.rating || 0), 0) / total;
-          renderReviewsSummary(avg, total);
-          renderReviews();
-          document.getElementById('reviewForm').reset();
-          setReviewRating(0);
+    // Touch swipe support on mobile
+    let touchStartX = 0;
+    gallerySwipeArea.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+    gallerySwipeArea.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        if (diff > 0) {
+          currentSlideIndex = (currentSlideIndex - 1 + productImages.length) % productImages.length;
         } else {
-          showToast(data.message || 'حصلت مشكلة، جرّب تاني.', 'error');
+          currentSlideIndex = (currentSlideIndex + 1) % productImages.length;
         }
-      } catch (err) {
-        showToast('حدث خطأ في الاتصال، حاول تاني بعد شوية.', 'error');
-      } finally {
-        setReviewLoading(false);
+        renderGallery();
       }
-    }
+    }, { passive: true });
 
-    /* ---------- المشاركة ---------- */
-    function shareContent() {
-      const titleEl = document.getElementById('productTitle');
-      const descEl = document.getElementById('productDesc');
-      const title = CONFIG.PRODUCT_TITLE || (titleEl ? titleEl.textContent.trim() : '');
-      const desc = CONFIG.PRODUCT_DESC || (descEl ? descEl.textContent.trim() : '');
-      const url = CONFIG.SITE_URL || window.location.href;
-      return { title: title, desc: desc, url: url };
-    }
+    renderGallery();
 
-    function shareWhatsApp() {
-      const c = shareContent();
-      const text = encodeURIComponent(c.title + '\n' + c.desc + '\n' + c.url);
-      window.open('https://wa.me/?text=' + text, '_blank', 'noopener');
-    }
+    // ================= MODALS & CART =================
+    const aboutModal = document.getElementById('aboutModal');
+    const productModal = document.getElementById('productModal');
+    const cartBadge = document.getElementById('cartBadge');
+    const toastBox = document.getElementById('toastBox');
 
-    async function copyToClipboard(text) {
-      try {
-        if (navigator.clipboard && window.isSecureContext) {
-          await navigator.clipboard.writeText(text);
-          return true;
-        }
-      } catch (e) {}
-      try {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.top = '-1000px';
-        document.body.appendChild(ta);
-        ta.select();
-        const ok = document.execCommand('copy');
-        document.body.removeChild(ta);
-        return ok;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    async function shareProduct() {
-      const c = shareContent();
-      const text = c.title + '\n' + c.desc;
-
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: c.title, text: text, url: c.url });
-          return;
-        } catch (err) {
-          if (err && err.name === 'AbortError') return;
-        }
-      }
-
-      const ok = await copyToClipboard(text + '\n' + c.url);
-      if (ok) {
-        showToast('تم نسخ رابط ونبذة المخطط — الصقهم في واتساب أو الاستوري.', 'success');
-      } else {
-        showToast('مقدرتش أنسخ تلقائياً. انسخ الرابط من شريط العنوان وشاركه.', 'error');
-      }
-    }
-
-    // Select order mode: free | paid | gift
-    function selectMode(mode) {
-      currentMode = mode;
-
-      // Update button styles
-      document.querySelectorAll('.mode-btn').forEach(btn => {
-        const isActive = btn.dataset.mode === mode;
-        btn.className = isActive
-          ? 'mode-btn py-3 px-2 rounded-2xl border-2 border-plum bg-plum text-white shadow-sm text-center transition flex flex-col items-center justify-center gap-0.5'
-          : 'mode-btn py-3 px-2 rounded-2xl border-2 border-plum/15 bg-cream/60 text-plum hover:bg-plum-soft text-center transition flex flex-col items-center justify-center gap-0.5';
-      });
-
-      const giftFields = document.getElementById('giftFields');
-      const paidFields = document.getElementById('paidFields');
-      const optionalHint = document.getElementById('amountOptionalHint');
-      const toEmail = document.getElementById('toEmail');
-
-      if (mode === 'free') {
-        giftFields.classList.add('hidden');
-        paidFields.classList.add('hidden');
-        toEmail.required = false;
-      } else if (mode === 'paid') {
-        giftFields.classList.add('hidden');
-        paidFields.classList.remove('hidden');
-        optionalHint.classList.add('hidden');
-        toEmail.required = false;
-        toggleProofVisibility();
-      } else if (mode === 'gift') {
-        giftFields.classList.remove('hidden');
-        paidFields.classList.remove('hidden');
-        optionalHint.classList.remove('hidden');
-        toEmail.required = true;
-        toggleProofVisibility();
-      }
-
-      updateSubmitButtonText();
-    }
-
-    // Set quick amount chip
-    function setAmount(val) {
-      document.getElementById('amount').value = val;
-      toggleProofVisibility();
-      updateSubmitButtonText();
-    }
-
-    // Show/hide proof upload when paid or gift with amount > 0
-    function toggleProofVisibility() {
-      const amount = Number(document.getElementById('amount').value) || 0;
-      const proofSection = document.getElementById('proofSection');
-      const needsProof = currentMode === 'paid' || (currentMode === 'gift' && amount > 0);
-      if (needsProof) {
-        proofSection.classList.remove('hidden');
-      } else {
-        proofSection.classList.add('hidden');
-      }
-      updateSubmitButtonText();
-    }
-
-    // Update submit button text dynamically
-    function updateSubmitButtonText() {
-      const amount = Number(document.getElementById('amount').value) || 0;
-      const textEl = document.getElementById('submitBtnText');
-      if (currentMode === 'free') {
-        textEl.textContent = 'احصل على المخطط مجاناً';
-      } else if (currentMode === 'paid') {
-        textEl.textContent = amount > 0 ? `تأكيد المساهمة (${amount} ج.م) والحصول على المخطط` : 'تأكيد المساهمة والحصول على المخطط';
-      } else {
-        textEl.textContent = amount > 0 ? `إهداء مع مساهمة (${amount} ج.م)` : 'إرسال الهدية مجاناً';
-      }
-    }
-
-    // Handle receipt image upload & convert to Base64
-    function handleProofChange(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-
-      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
-        showToast('يرجى اختيار صورة بصيغة PNG أو JPG أو WebP.', 'error');
-        event.target.value = '';
-        return;
-      }
-
-      if (file.size > 4.5 * 1024 * 1024) {
-        showToast('حجم الصورة كبير، يرجى اختيار صورة أصغر من 4 ميجابايت.', 'error');
-        event.target.value = '';
-        return;
-      }
-
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        proofBase64 = e.target.result;
-        document.getElementById('proofPreviewImg').src = proofBase64;
-        document.getElementById('proofPreviewWrap').classList.remove('hidden');
-        document.getElementById('proofLabel').textContent = file.name;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function clearProof() {
-      proofBase64 = '';
-      document.getElementById('proofInput').value = '';
-      document.getElementById('proofPreviewWrap').classList.add('hidden');
-      document.getElementById('proofLabel').textContent = 'اضغط هنا لاختيار صورة الإيصال';
-    }
-
-    // Handle form submission (matches user's Apps Script doPost payload)
-    async function handleSubmit(event) {
-      event.preventDefault();
-
-      const email = document.getElementById('email').value.trim();
-      const phone = document.getElementById('phone').value.trim();
-      const to = document.getElementById('toEmail').value.trim();
-      const msg = document.getElementById('giftMsg').value.trim();
-      const amount = Number(document.getElementById('amount').value) || 0;
-
-      // Client-side validation matching Apps Script regex
-      const emailRegex = /^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
-      const phoneRegex = /^01[0125]\d{8}$/;
-
-      if (!emailRegex.test(email)) {
-        showToast('يرجى كتابة بريد إلكتروني صحيح.', 'error');
-        return;
-      }
-      if (!phoneRegex.test(phone)) {
-        showToast('يرجى إدخال رقم هاتف مصري صحيح يبدأ بـ 010 أو 011 أو 012 أو 015.', 'error');
-        return;
-      }
-      if (currentMode === 'gift' && !emailRegex.test(to)) {
-        showToast('يرجى كتابة البريد الإلكتروني للمُهدى إليه بشكل صحيح.', 'error');
-        return;
-      }
-
-      const needsProof = currentMode === 'paid' || (currentMode === 'gift' && amount > 0);
-      if (needsProof) {
-        if (amount <= 0) {
-          showToast('يرجى تحديد قيمة المساهمة بالجنيه المصري.', 'error');
-          return;
-        }
-        if (!proofBase64) {
-          showToast('يرجى رفع صورة إيصال التحويل (PNG أو JPG).', 'error');
-          return;
-        }
-      }
-
-      const payload = {
-        product: CONFIG.PRODUCT_ID,
-        mode: currentMode,
-        email,
-        phone,
-        to: currentMode === 'gift' ? to : '',
-        msg: currentMode === 'gift' ? msg : '',
-        amount: currentMode === 'free' ? 0 : amount,
-        proof: needsProof ? proofBase64 : ''
-      };
-
-      setLoading(true);
-
-      // Preview Mode when SCRIPT_URL is empty
-      if (!CONFIG.SCRIPT_URL) {
-        setTimeout(() => {
-          setLoading(false);
-          if (needsProof) {
-            showToast('وضع المعاينة: تم استلام طلبك وإيصال التحويل بنجاح! سيصلك المخطط فور المراجعة.', 'success');
-          } else {
-            showToast('وضع المعاينة: تم الإرسال بنجاح! تفقد بريدك الإلكتروني (أو الـ Spam).', 'success');
-          }
-          document.getElementById('orderForm').reset();
-          clearProof();
-          selectMode('free');
-        }, 900);
-        return;
-      }
-
-      // Live Google Apps Script Submission
-      try {
-        const res = await fetch(CONFIG.SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        setLoading(false);
-
-        if (data.ok) {
-          showToast(data.message || 'تم استلام طلبك بنجاح! تفقد بريدك الإلكتروني.', 'success');
-          document.getElementById('orderForm').reset();
-          clearProof();
-          selectMode('free');
-        } else {
-          showToast(data.message || 'راجع البيانات وجرّب تاني.', 'error');
-        }
-      } catch (err) {
-        setLoading(false);
-        showToast('حدث خطأ في الاتصال، حاول مرة أخرى بعد قليل.', 'error');
-      }
-    }
-
-    function setLoading(isLoading) {
-      const btn = document.getElementById('submitBtn');
-      const spinner = document.getElementById('submitSpinner');
-      btn.disabled = isLoading;
-      if (isLoading) {
-        spinner.classList.remove('hidden');
-        btn.classList.add('opacity-80');
-      } else {
-        spinner.classList.add('hidden');
-        btn.classList.remove('opacity-80');
-      }
-    }
-
-    // Toast helper
-    let toastTimer;
-    function showToast(message, type = 'success') {
-      const toast = document.getElementById('toast');
-      const inner = document.getElementById('toastInner');
-      const icon = document.getElementById('toastIcon');
-      const msg = document.getElementById('toastMessage');
-
-      msg.textContent = message;
-      if (type === 'error') {
-        inner.className = 'bg-rose-700 text-white rounded-2xl px-4 py-3.5 shadow-xl flex items-start gap-3 border border-white/10';
-        icon.textContent = '!';
-      } else {
-        inner.className = 'bg-plum text-white rounded-2xl px-4 py-3.5 shadow-xl flex items-start gap-3 border border-white/10';
-        icon.textContent = '✓';
-      }
-
-      toast.classList.remove('translate-y-24', 'opacity-0', 'pointer-events-none');
+    let toastTimer = null;
+    function showToast(msg) {
+      toastBox.textContent = msg;
+      toastBox.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add('translate-y-24', 'opacity-0', 'pointer-events-none');
-      }, 4500);
+      toastTimer = setTimeout(() => toastBox.classList.remove('show'), 2600);
     }
 
-    // Footer Accordion
-    function toggleAccordion(btn) {
-      const item = btn.closest('.accordion-item');
-      item.classList.toggle('open');
+    function openModal(el) {
+      el.classList.add('active');
+      el.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(el) {
+      el.classList.remove('active');
+      el.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
     }
 
-    // Mobile Menu
-    function toggleMobileMenu() {
-      document.getElementById('mobileMenu').classList.toggle('hidden');
+    document.querySelectorAll('.open-about-trigger').forEach(btn => {
+      btn.addEventListener('click', () => openModal(aboutModal));
+    });
+    document.getElementById('closeAboutBtn').addEventListener('click', () => closeModal(aboutModal));
+    aboutModal.addEventListener('click', (e) => { if (e.target === aboutModal) closeModal(aboutModal); });
+
+    document.querySelectorAll('.open-product-trigger').forEach(btn => {
+      btn.addEventListener('click', () => openModal(productModal));
+    });
+    document.getElementById('cartBagBtn').addEventListener('click', () => openModal(productModal));
+    document.getElementById('closeProductBtn').addEventListener('click', () => closeModal(productModal));
+    productModal.addEventListener('click', (e) => { if (e.target === productModal) closeModal(productModal); });
+
+    document.getElementById('quickAddBagBtn').addEventListener('click', () => {
+      cartBadge.textContent = '1';
+      showToast('تمت إضافة مخطط رمضان 2027 للسلة ✦');
+      setTimeout(() => openModal(productModal), 350);
+    });
+
+    // ================= FAQ ACCORDION =================
+    document.querySelectorAll('.faq-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.faq-item');
+        const wasOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!wasOpen) item.classList.add('open');
+      });
+    });
+
+    // ================= PRICING & CONDITIONAL PAYMENT =================
+    const amountBtns = document.querySelectorAll('.amount-btn');
+    const customAmountInput = document.getElementById('customAmountInput');
+    const paymentSection = document.getElementById('paymentSection');
+    const selectedAmountLabel = document.getElementById('selectedAmountLabel');
+    const submitOrderBtn = document.getElementById('submitOrderBtn');
+    const copyVodafoneBtn = document.getElementById('copyVodafoneBtn');
+    const uploadReceiptBtn = document.getElementById('uploadReceiptBtn');
+    const receiptInput = document.getElementById('receiptInput');
+    const orderForm = document.getElementById('orderForm');
+
+    let selectedAmount = 0;
+
+    function updateAmountUI(amount) {
+      selectedAmount = Number(amount) || 0;
+      if (selectedAmount > 0) {
+        selectedAmountLabel.textContent = selectedAmount;
+        paymentSection.classList.add('open');
+        submitOrderBtn.textContent = 'تأكيد الطلب وإرسال المخطط ✦';
+      } else {
+        paymentSection.classList.remove('open');
+        submitOrderBtn.textContent = 'تحميل المخطط مجاناً';
+      }
     }
 
-    // Smooth Scroll
-    function scrollToOrder() {
-      document.getElementById('order-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    amountBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        amountBtns.forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        customAmountInput.value = '';
+        updateAmountUI(btn.dataset.amount);
+      });
+    });
+
+    customAmountInput.addEventListener('input', () => {
+      const val = parseFloat(customAmountInput.value);
+      amountBtns.forEach(b => b.classList.remove('selected'));
+      if (!isNaN(val) && val > 0) {
+        updateAmountUI(val);
+      } else {
+        amountBtns[0].classList.add('selected');
+        updateAmountUI(0);
+      }
+    });
+
+    copyVodafoneBtn.addEventListener('click', () => {
+      const temp = document.createElement('textarea');
+      temp.value = '01043326617';
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('تم نسخ رقم فودافون كاش ✓');
+      } catch (err) {
+        showToast('الرقم: 01043326617');
+      }
+      document.body.removeChild(temp);
+    });
+
+    uploadReceiptBtn.addEventListener('click', () => receiptInput.click());
+    receiptInput.addEventListener('change', () => {
+      if (receiptInput.files && receiptInput.files.length > 0) {
+        uploadReceiptBtn.textContent = '✓ تم إرفاق: ' + receiptInput.files[0].name;
+      } else {
+        uploadReceiptBtn.textContent = 'إرفاق صورة التحويل هنا ضرورية';
+      }
+    });
+
+    orderForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('emailInput').value.trim();
+      const phone = document.getElementById('phoneInput').value.trim();
+
+      if (!email || !email.includes('@')) {
+        showToast('من فضلك اكتب بريد إلكتروني صحيح');
+        return;
+      }
+      if (!phone || phone.length < 8) {
+        showToast('من فضلك اكتب رقم هاتف صحيح');
+        return;
+      }
+      if (selectedAmount > 0 && (!receiptInput.files || receiptInput.files.length === 0)) {
+        showToast('من فضلك أرفق صورة التحويل لإتمام الطلب');
+        return;
+      }
+
+      cartBadge.textContent = '1';
+      showToast(selectedAmount === 0
+        ? `تم تسجيل طلبك! هيوصلك المخطط على ${email}`
+        : `شكراً لدعمك بحب! هنراجع التحويل ونبعته على ${email}`);
+      closeModal(productModal);
+      orderForm.reset();
+      receiptInput.value = '';
+      uploadReceiptBtn.textContent = 'إرفاق صورة التحويل هنا ضرورية';
+      amountBtns.forEach(b => b.classList.remove('selected'));
+      amountBtns[0].classList.add('selected');
+      updateAmountUI(0);
+    });
+
+    // ================= AMBIENT VIBE AUDIO (Web Audio API) =================
+    const vibeToggleBtn = document.getElementById('vibeToggleBtn');
+    const vinylRecord = document.getElementById('vinylRecord');
+    const playSvg = document.getElementById('playSvg');
+    const pauseSvg = document.getElementById('pauseSvg');
+
+    let audioCtx = null;
+    let masterGain = null;
+    let isPlaying = false;
+
+    function createAmbientVibe() {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+
+      const bufferSize = audioCtx.sampleRate * 3;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < bufferSize; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.04;
+        b6 = white * 0.115926;
+      }
+
+      const noiseSource = audioCtx.createBufferSource();
+      noiseSource.buffer = noiseBuffer;
+      noiseSource.loop = true;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.value = 420;
+
+      const lfo = audioCtx.createOscillator();
+      const lfoGain = audioCtx.createGain();
+      lfo.frequency.value = 0.12;
+      lfoGain.gain.value = 210;
+      lfo.connect(lfoGain);
+      lfoGain.connect(filter.frequency);
+      lfo.start();
+
+      noiseSource.connect(filter);
+      filter.connect(masterGain);
+      noiseSource.start();
     }
+
+    vibeToggleBtn.addEventListener('click', () => {
+      try {
+        if (!audioCtx) createAmbientVibe();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isPlaying = !isPlaying;
+        if (isPlaying) {
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(0.32, audioCtx.currentTime + 0.8);
+          vinylRecord.classList.add('playing');
+          playSvg.classList.add('hidden');
+          pauseSvg.classList.remove('hidden');
+        } else {
+          masterGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+          vinylRecord.classList.remove('playing');
+          pauseSvg.classList.add('hidden');
+          playSvg.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    });
   </script>
 </body>
 </html>
