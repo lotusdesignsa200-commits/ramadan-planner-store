@@ -342,6 +342,26 @@
     ::-webkit-scrollbar-track { background: var(--cream); }
     ::-webkit-scrollbar-thumb { background: rgba(57, 19, 89, 0.22); border-radius: 999px; }
   </style>
+  <style>
+    .heart-float {
+      display: inline-block;
+      font-size: 22px;
+      line-height: 1;
+      color: #FFFFFF;
+      text-shadow: 0 0 2px rgba(57,19,89,.35);
+      -webkit-text-stroke: 0.6px rgba(57,19,89,.5);
+      transition: color .35s ease, text-shadow .35s ease;
+      animation: heartFloat 3.6s ease-in-out infinite;
+      will-change: transform;
+    }
+    @keyframes heartFloat {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50%      { transform: translateY(-5px) rotate(4deg); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .heart-float { animation: none; }
+    }
+  </style>
 </head>
 
 <body class="selection:bg-[#391359] selection:text-[#F8EBD2]">
@@ -853,12 +873,13 @@
         id="customAmountInput"
         type="number"
         min="1"
-        placeholder="اكتر او اقل؟ اكتب المبلغ"
+        placeholder="أو اكتب المبلغ اللي تحبه"
         class="w-full h-11 rounded-xl px-4 text-center text-[18px] font-bold text-[#F44336] placeholder-[#F44336]/80 bg-transparent border-[1.8px] border-[#391359] focus:outline-none focus:border-[#F44336] mb-2"
       />
 
-      <p class="text-center text-[17px] font-light text-[#391359] mb-5">
-        أي مساهمه منك ولو بسيطه بتشجعني إني أكمل.
+      <p class="mb-5 flex items-center justify-center gap-2 text-center text-[17px] font-light text-[#391359]">
+        <span id="supportHeart" class="heart-float" aria-hidden="true">&#9829;</span>
+        <span>مساهمتك مهما كانت بسيطة هتفرحني</span>
       </p>
 
       <form id="orderForm" class="space-y-4" novalidate>
@@ -898,6 +919,13 @@
               <span class="px-3 py-1 rounded-full bg-[#F44336] text-[#F8EBD2] text-[14px] font-bold">افتح الرابط</span>
             </a>
           </div>
+
+          <a href="https://abdelrhmanegy.gumroad.com/l/ramadan-planner-2027"
+             target="_blank" rel="noopener noreferrer"
+             class="mx-auto flex w-fit items-center gap-1.5 rounded-full border border-[#391359]/40 px-3.5 py-1.5 text-[14px] font-bold text-[#391359] hover:border-[#F44336] hover:text-[#F44336] transition-colors">
+            <span>المساهمة من خارج مصر</span>
+            <span class="text-[12px] font-normal opacity-80">(بالكارت)</span>
+          </a>
 
           <input id="receiptInput" type="file" accept="image/*" class="hidden" />
           <button id="uploadReceiptBtn" type="button" class="w-full h-12 rounded-full border-[1.6px] border-[#F44336] bg-transparent px-4 text-[17px] font-bold text-[#391359] hover:bg-[#F44336]/10 transition-colors cursor-pointer truncate">
@@ -1291,8 +1319,29 @@
 
     let selectedAmount = 0;
 
+    const supportHeart = document.getElementById('supportHeart');
+
+    function updateHeart(amount) {
+      if (!supportHeart) return;
+      const value = Math.max(0, Math.min(Number(amount) || 0, 200));
+      if (value <= 0) {
+        supportHeart.style.color = '#FFFFFF';
+        supportHeart.style.textShadow = '0 0 2px rgba(57,19,89,.35)';
+        supportHeart.style.webkitTextStroke = '0.6px rgba(57,19,89,.5)';
+        return;
+      }
+      const t = Math.min(value / 100, 1);
+      const from = [255, 205, 205];
+      const to = [198, 24, 24];
+      const rgb = from.map((v, i) => Math.round(v + (to[i] - v) * t));
+      supportHeart.style.color = 'rgb(' + rgb.join(',') + ')';
+      supportHeart.style.textShadow = 'none';
+      supportHeart.style.webkitTextStroke = '0';
+    }
+
     function updateAmountUI(amount) {
       selectedAmount = Number(amount) || 0;
+      updateHeart(selectedAmount);
       if (selectedAmount > 0) {
         selectedAmountLabel.textContent = selectedAmount;
         paymentSection.classList.add('open');
