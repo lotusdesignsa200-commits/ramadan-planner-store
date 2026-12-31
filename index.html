@@ -361,6 +361,16 @@
     @media (prefers-reduced-motion: reduce) {
       .heart-float { animation: none; }
     }
+    #uploadReceiptBtn.receipt-missing {
+      border-color: #F44336;
+      background-color: rgba(244,67,54,.10);
+      animation: receiptNudge .5s ease-in-out 2;
+    }
+    @keyframes receiptNudge {
+      0%, 100% { transform: translateX(0); }
+      25%      { transform: translateX(-4px); }
+      75%      { transform: translateX(4px); }
+    }
   </style>
 </head>
 
@@ -1391,6 +1401,7 @@
     uploadReceiptBtn.addEventListener('click', () => receiptInput.click());
     receiptInput.addEventListener('change', () => {
       if (receiptInput.files && receiptInput.files.length > 0) {
+        uploadReceiptBtn.classList.remove('receipt-missing');
         uploadReceiptBtn.textContent = '✓ تم إرفاق: ' + receiptInput.files[0].name;
       } else {
         uploadReceiptBtn.textContent = 'إرفاق صورة التحويل هنا ضرورية';
@@ -1461,10 +1472,19 @@
         return;
       }
 
+      const receiptFile = receiptInput.files && receiptInput.files[0];
+      if (selectedAmount > 0 && !receiptFile) {
+        uploadReceiptBtn.classList.add('receipt-missing');
+        uploadReceiptBtn.textContent = 'لازم ترفق صورة التحويل الأول';
+        showToast('لازم ترفق صورة التحويل عشان الطلب يتم');
+        try { uploadReceiptBtn.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) {}
+        return;
+      }
+
       submitOrderBtn.disabled = true;
       try {
         let receipt = null;
-        const selectedFile = receiptInput.files && receiptInput.files[0];
+        const selectedFile = receiptFile;
         if (selectedFile) {
           try {
             receipt = await prepareReceipt_(selectedFile);
@@ -1500,6 +1520,7 @@
         closeModal(productModal);
         orderForm.reset();
         receiptInput.value = '';
+        uploadReceiptBtn.classList.remove('receipt-missing');
         uploadReceiptBtn.textContent = 'إرفاق صورة التحويل هنا ضرورية';
         amountBtns.forEach(b => b.classList.remove('selected'));
         amountBtns[0].classList.add('selected');
