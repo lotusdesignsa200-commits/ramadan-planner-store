@@ -1287,6 +1287,7 @@
     const uploadReceiptBtn = document.getElementById('uploadReceiptBtn');
     const receiptInput = document.getElementById('receiptInput');
     const orderForm = document.getElementById('orderForm');
+    const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzx5yjT7ZCgaoRDYmjBbb_SXdFQxGQiP4PJXKCs22cH87tZtrDfP7fTuIlcIdvowrP2/exec';
 
     let selectedAmount = 0;
 
@@ -1347,8 +1348,58 @@
       }
     });
 
-    orderForm.addEventListener('submit', (e) => {
+    async function prepareReceipt_(file) {
+      if (!file) return null;
+
+      const objectUrl = URL.createObjectURL(file);
+      try {
+        const image = await new Promise((resolve, reject) => {
+          const preview = new Image();
+          preview.onload = () => resolve(preview);
+          preview.onerror = () => reject(new Error('Could not read receipt image'));
+          preview.src = objectUrl;
+        });
+
+        const longEdge = Math.max(image.naturalWidth, image.naturalHeight);
+        if (!longEdge) throw new Error('Receipt image has no dimensions');
+        const scale = Math.min(1, 1400 / longEdge);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error('Canvas is unavailable');
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', 0.8));
+        if (!blob || !blob.size || blob.size > 5 * 1024 * 1024) {
+          throw new Error('Could not compress receipt image');
+        }
+
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error('Could not encode receipt image'));
+          reader.readAsDataURL(blob);
+        });
+        const receiptBase64 = String(dataUrl).split(',')[1] || '';
+        if (!receiptBase64) throw new Error('Could not encode receipt image');
+
+        const rawName = (file.name || 'receipt').replace(/[\u0000-\u001f\u007f\\/]/g, '_');
+        const baseName = rawName.replace(/\.[^.]*$/, '').slice(0, 100) || 'receipt';
+        return {
+          receiptBase64: receiptBase64,
+          receiptFilename: baseName + '.jpg',
+          receiptMimeType: 'image/jpeg'
+        };
+      } finally {
+        URL.revokeObjectURL(objectUrl);
+      }
+    }
+
+    orderForm.addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (submitOrderBtn.disabled) return;
+
       const email = document.getElementById('emailInput').value.trim();
       const phone = document.getElementById('phoneInput').value.trim();
 
@@ -1360,22 +1411,55 @@
         showToast('من فضلك اكتب رقم هاتف صحيح');
         return;
       }
-      if (selectedAmount > 0 && (!receiptInput.files || receiptInput.files.length === 0)) {
-        showToast('من فضلك أرفق صورة التحويل لإتمام الطلب');
-        return;
-      }
 
-      cartBadge.textContent = '1';
-      showToast(selectedAmount === 0
-        ? `تم تسجيل طلبك! هيوصلك المخطط على ${email}`
-        : `شكراً لدعمك بحب! هنراجع التحويل ونبعته على ${email}`);
-      closeModal(productModal);
-      orderForm.reset();
-      receiptInput.value = '';
-      uploadReceiptBtn.textContent = 'إرفاق صورة التحويل هنا ضرورية';
-      amountBtns.forEach(b => b.classList.remove('selected'));
-      amountBtns[0].classList.add('selected');
-      updateAmountUI(0);
+      submitOrderBtn.disabled = true;
+      try {
+        let receipt = null;
+        const selectedFile = receiptInput.files && receiptInput.files[0];
+        if (selectedFile) {
+          try {
+            receipt = await prepareReceipt_(selectedFile);
+          } catch (err) {
+            receiptInput.value = '';
+            uploadReceiptBtn.textContent = 'إرفاق صورة التحويل هنا ضرورية';
+            showToast('تعذّر تجهيز الصورة. أعد اختيارها أو أرسل الطلب من غيرها.');
+            return;
+          }
+        }
+
+        const payload = {
+          email: email,
+          phone: phone,
+          amount: selectedAmount,
+          note: ''
+        };
+        if (receipt) Object.assign(payload, receipt);
+
+        const response = await fetch(ORDER_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (typeof result.message !== 'string' || !result.message) {
+          throw new Error('Missing response message');
+        }
+        showToast(result.message);
+        if (!response.ok || !result.ok) return;
+
+        cartBadge.textContent = '1';
+        closeModal(productModal);
+        orderForm.reset();
+        receiptInput.value = '';
+        uploadReceiptBtn.textContent = 'إرفاق صورة التحويل هنا ضرورية';
+        amountBtns.forEach(b => b.classList.remove('selected'));
+        amountBtns[0].classList.add('selected');
+        updateAmountUI(0);
+      } catch (err) {
+        showToast('تعذّر إرسال الطلب. حاول مرة أخرى.');
+      } finally {
+        submitOrderBtn.disabled = false;
+      }
     });
 
     // ================= AMBIENT VIBE AUDIO (Web Audio API) =================

@@ -51,14 +51,17 @@ function doPost(e) {
     }
 
     try {
-      MailApp.sendEmail({
+      const ownerMessage = {
         to: OWNER_EMAIL,
         subject: 'مساهمة جديدة مستنية تأكيدك',
         body: 'فيه مساهمة مستنية مراجعتك.\nالمبلغ: ' + amount +
           '\nإيميل صاحب الطلب: ' + email + '\nالهاتف: ' + phone +
           '\nرقم الصف في الشيت: ' + rowNumber,
         name: 'مخطط رمضان ٢٠٢٧'
-      });
+      };
+      const receipt = receiptAttachment_(data);
+      if (receipt) ownerMessage.attachments = [receipt];
+      MailApp.sendEmail(ownerMessage);
       return json_({ ok: true, message: 'وصل طلب المساهمة لصاحب المتجر للمراجعة.' });
     } catch (err) {
       setOrderValue_(sheet, rowNumber, 'note', 'تعذّر إرسال إشعار المساهمة.');
@@ -194,6 +197,26 @@ function readRequest_(e) {
     try { return JSON.parse(body); } catch (err) {}
   }
   return e && e.parameter ? e.parameter : {};
+}
+
+function receiptAttachment_(data) {
+  try {
+    const encoded = typeof data.receiptBase64 === 'string' ? data.receiptBase64.trim() : '';
+    const filename = typeof data.receiptFilename === 'string' ? data.receiptFilename.trim() : '';
+    const mimeType = String(data.receiptMimeType || '').trim().toLowerCase();
+    if (!encoded || !filename || mimeType !== 'image/jpeg' || encoded.length > 7 * 1024 * 1024) return null;
+    if (encoded.length % 4 !== 0 || !/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/.test(encoded)) return null;
+
+    const bytes = Utilities.base64Decode(encoded);
+    if (bytes.length < 4 || bytes.length > 5 * 1024 * 1024) return null;
+    if ((bytes[0] & 255) !== 0xff || (bytes[1] & 255) !== 0xd8 ||
+        (bytes[bytes.length - 2] & 255) !== 0xff || (bytes[bytes.length - 1] & 255) !== 0xd9) return null;
+
+    const baseName = filename.replace(/[\u0000-\u001f\u007f\\/]/g, '_').replace(/\.[^.]*$/, '').slice(0, 100) || 'receipt';
+    return Utilities.newBlob(bytes, 'image/jpeg', baseName + '.jpg');
+  } catch (err) {
+    return null;
+  }
 }
 
 // يتحقق من صيغة البريد الإلكتروني.
