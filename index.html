@@ -361,6 +361,27 @@
     @media (prefers-reduced-motion: reduce) {
       .heart-float { animation: none; }
     }
+    .field-error {
+      display: none;
+      margin-top: 0.35rem;
+      text-align: center;
+      font-size: 13.5px;
+      font-weight: 500;
+      line-height: 1.5;
+      color: #F44336;
+    }
+    .field-error.show { display: block; }
+    .field-shake { animation: fieldShake .42s cubic-bezier(.36,.07,.19,.97); }
+    @keyframes fieldShake {
+      0%, 100% { transform: translateX(0); }
+      20%      { transform: translateX(-5px); }
+      40%      { transform: translateX(5px); }
+      60%      { transform: translateX(-3px); }
+      80%      { transform: translateX(3px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .field-shake { animation: none; }
+    }
     #uploadReceiptBtn.receipt-missing {
       border-color: #F44336;
       background-color: rgba(244,67,54,.10);
@@ -896,13 +917,19 @@
         <div>
           <input id="emailInput" type="email" dir="ltr" required placeholder="abc@gmail.com"
             class="w-full h-12 rounded-full border-[1.6px] border-[#F44336] bg-transparent px-5 text-left text-[16px] text-[#391359] placeholder-[#391359]/60 focus:outline-none focus:ring-2 focus:ring-[#F44336]/20" />
+          <p id="emailError" class="field-error" role="alert"></p>
           <p class="mt-1 text-center text-[15px] font-light text-[#391359]">هيوصلك عليه الملف تلقائي</p>
         </div>
 
         <div>
           <input id="phoneInput" type="tel" dir="ltr" required placeholder="010xxxxxxxx"
             class="w-full h-12 rounded-full border-[1.6px] border-[#F44336] bg-transparent px-5 text-left text-[16px] text-[#391359] placeholder-[#391359]/60 focus:outline-none focus:ring-2 focus:ring-[#F44336]/20" />
-          <p class="mt-1 text-center text-[15px] font-light text-[#391359]">احتياطي في حالة لم يصلك الملف</p>
+          <p id="phoneError" class="field-error" role="alert"></p>
+          <p id="phoneHint" class="mt-1 text-center text-[15px] font-light text-[#391359]">احتياطي في حالة لم يصلك الملف</p>
+          <label class="mx-auto mt-1.5 flex w-fit items-center gap-1.5 text-[12.5px] font-light text-[#391359]/65 cursor-pointer select-none">
+            <input id="noPhoneBtn" type="checkbox" class="w-[13px] h-[13px] cursor-pointer accent-[#391359]">
+            <span>مش حابب أكتب رقم</span>
+          </label>
         </div>
 
         <!-- CONDITIONAL PAYMENT SECTION (Hidden when 0 / Free) -->
@@ -941,6 +968,7 @@
           <button id="uploadReceiptBtn" type="button" class="w-full h-12 rounded-full border-[1.6px] border-[#F44336] bg-transparent px-4 text-[17px] font-bold text-[#391359] hover:bg-[#F44336]/10 transition-colors cursor-pointer truncate">
             إرفاق صورة التحويل هنا ضرورية
           </button>
+          <p id="receiptError" class="field-error" role="alert"></p>
         </div>
 
         <button id="submitOrderBtn" type="submit" class="w-full h-13 py-3 rounded-full bg-[#391359] text-[#F8EBD2] text-[20px] font-bold hover:bg-[#F44336] transition-colors cursor-pointer">
@@ -1327,6 +1355,76 @@
     const orderForm = document.getElementById('orderForm');
     const ORDER_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzx5yjT7ZCgaoRDYmjBbb_SXdFQxGQiP4PJXKCs22cH87tZtrDfP7fTuIlcIdvowrP2/exec';
 
+    const emailInput = document.getElementById('emailInput');
+    const emailError = document.getElementById('emailError');
+    const phoneError = document.getElementById('phoneError');
+    const receiptError = document.getElementById('receiptError');
+
+    function shakeField(el) {
+      if (!el) return;
+      el.classList.remove('field-shake');
+      void el.offsetWidth;
+      el.classList.add('field-shake');
+      setTimeout(() => el.classList.remove('field-shake'), 500);
+    }
+
+    function showFieldError(errorEl, fieldEl, message) {
+      if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.add('show');
+      }
+      shakeField(fieldEl);
+      if (fieldEl && fieldEl.scrollIntoView) {
+        try { fieldEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) {}
+      }
+    }
+
+    function clearFieldError(errorEl) {
+      if (!errorEl) return;
+      errorEl.textContent = '';
+      errorEl.classList.remove('show');
+    }
+
+    const phoneInput = document.getElementById('phoneInput');
+    const noPhoneBtn = document.getElementById('noPhoneBtn');
+    const phoneHint = document.getElementById('phoneHint');
+    let phoneSkipped = false;
+
+    function setPhoneSkipped(skip) {
+      phoneSkipped = !!skip;
+      if (noPhoneBtn.checked !== phoneSkipped) noPhoneBtn.checked = phoneSkipped;
+      if (phoneSkipped) {
+        phoneInput.value = '';
+        phoneInput.disabled = true;
+        phoneInput.classList.add('opacity-40');
+        phoneInput.placeholder = 'من غير رقم';
+        phoneInput.removeAttribute('required');
+        phoneHint.classList.add('hidden');
+      } else {
+        phoneInput.disabled = false;
+        phoneInput.classList.remove('opacity-40');
+        phoneInput.placeholder = '010xxxxxxxx';
+        phoneInput.setAttribute('required', '');
+        phoneHint.classList.remove('hidden');
+      }
+    }
+
+    function normalizeEgyptPhone(raw) {
+      let v = String(raw || '').replace(/[\s\-()]/g, '');
+      if (v.indexOf('+20') === 0) v = '0' + v.slice(3);
+      else if (v.indexOf('0020') === 0) v = '0' + v.slice(4);
+      else if (v.indexOf('20') === 0 && v.length === 12) v = '0' + v.slice(2);
+      return v;
+    }
+
+    noPhoneBtn.addEventListener('change', () => setPhoneSkipped(noPhoneBtn.checked));
+
+    phoneInput.addEventListener('blur', () => {
+      if (phoneSkipped) return;
+      const normalized = normalizeEgyptPhone(phoneInput.value);
+      if (/^01[0125]\d{8}$/.test(normalized)) phoneInput.value = normalized;
+    });
+
     let selectedAmount = 0;
 
     const supportHeart = document.getElementById('supportHeart');
@@ -1399,9 +1497,13 @@
     });
 
     uploadReceiptBtn.addEventListener('click', () => receiptInput.click());
+    emailInput.addEventListener('input', () => clearFieldError(emailError));
+    phoneInput.addEventListener('input', () => clearFieldError(phoneError));
+
     receiptInput.addEventListener('change', () => {
       if (receiptInput.files && receiptInput.files.length > 0) {
         uploadReceiptBtn.classList.remove('receipt-missing');
+        clearFieldError(receiptError);
         uploadReceiptBtn.textContent = '✓ تم إرفاق: ' + receiptInput.files[0].name;
       } else {
         uploadReceiptBtn.textContent = 'إرفاق صورة التحويل هنا ضرورية';
@@ -1460,24 +1562,22 @@
       e.preventDefault();
       if (submitOrderBtn.disabled) return;
 
-      const email = document.getElementById('emailInput').value.trim();
-      const phone = document.getElementById('phoneInput').value.trim();
+      const email = emailInput.value.trim();
+      const phone = phoneSkipped ? '' : normalizeEgyptPhone(phoneInput.value);
 
-      if (!email || !email.includes('@')) {
-        showToast('من فضلك اكتب بريد إلكتروني صحيح');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        showFieldError(emailError, emailInput, 'اكتب إيميل صح، الملف بيوصلك عليه');
         return;
       }
-      if (!phone || phone.length < 8) {
-        showToast('من فضلك اكتب رقم هاتف صحيح');
+      if (!phoneSkipped && !/^01[0125]\d{8}$/.test(phone)) {
+        showFieldError(phoneError, phoneInput, 'الرقم لازم يكون مصري: ١١ رقم يبدأ بـ 010 أو 011 أو 012 أو 015');
         return;
       }
 
       const receiptFile = receiptInput.files && receiptInput.files[0];
       if (selectedAmount > 0 && !receiptFile) {
         uploadReceiptBtn.classList.add('receipt-missing');
-        uploadReceiptBtn.textContent = 'لازم ترفق صورة التحويل الأول';
-        showToast('لازم ترفق صورة التحويل عشان الطلب يتم');
-        try { uploadReceiptBtn.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) {}
+        showFieldError(receiptError, uploadReceiptBtn, 'لازم ترفق صورة التحويل عشان الطلب يتم');
         return;
       }
 
@@ -1525,6 +1625,10 @@
         amountBtns.forEach(b => b.classList.remove('selected'));
         amountBtns[0].classList.add('selected');
         updateAmountUI(0);
+        setPhoneSkipped(false);
+        clearFieldError(emailError);
+        clearFieldError(phoneError);
+        clearFieldError(receiptError);
       } catch (err) {
         showToast('تعذّر إرسال الطلب. حاول مرة أخرى.');
       } finally {
