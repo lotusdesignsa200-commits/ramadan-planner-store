@@ -416,8 +416,17 @@
         <a href="#contact" class="hover:text-[#F44336] transition-colors">تواصل معي</a>
       </nav>
 
-      <!-- Hand-drawn Shopping Bag Button -->
-      <button id="cartBagBtn" type="button" class="relative p-2 rounded-full hover:bg-[#F8EBD2]/[0.08] transition-colors cursor-pointer focus:outline-none" aria-label="سلة التسوق">
+      <!-- Language Toggle + Hand-drawn Shopping Bag Button -->
+      <div class="flex items-center gap-2">
+        <button id="langToggleBtn" type="button"
+          class="inline-flex items-center gap-1.5 h-9 px-2.5 rounded-full border-[1.5px] border-[#F8EBD2]/45 text-[#F8EBD2] hover:border-[#F44336] hover:text-[#F44336] transition-colors cursor-pointer focus:outline-none"
+          aria-label="Switch to English" title="Switch to English">
+          <svg class="w-[17px] h-[17px] shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/>
+          </svg>
+          <span id="langToggleLabel" class="text-[13.5px] font-bold leading-none tracking-wide" dir="ltr">EN</span>
+        </button>
+        <button id="cartBagBtn" type="button" class="relative p-2 rounded-full hover:bg-[#F8EBD2]/[0.08] transition-colors cursor-pointer focus:outline-none" aria-label="سلة التسوق">
         <svg class="w-6 h-6 text-[#F8EBD2]" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 10H22L23.5 23.5C23.6 24.6 22.7 25.5 21.6 25.5H6.4C5.3 25.5 4.4 24.6 4.5 23.5L6 10Z"/>
           <path d="M10 10V7.5C10 5.3 11.8 3.5 14 3.5C16.2 3.5 18 5.3 18 7.5V10"/>
@@ -426,6 +435,7 @@
           0
         </span>
       </button>
+      </div>
     </div>
   </header>
 
@@ -1692,5 +1702,281 @@
       }
     });
 </script>
+  <!-- ================= LANGUAGE TOGGLE (AR / EN) ================= -->
+  <script>
+    /* Bilingual layer.
+       Translates text nodes and a few attributes in place, so the markup,
+       classes and layout stay exactly as they are. */
+    (function () {
+      'use strict';
+
+      var STORAGE_KEY = 'stary-lang';
+      var ARABIC = /[\u0600-\u06FF]/;
+      var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
+      var DICT = {
+  "المنتجات": "Products",
+  "الأسئلة الشائعة": "FAQ",
+  "عني": "About",
+  "تواصل معي": "Contact",
+  "مساحة صغيرة في كون كبير، معمولة": "A small space in a big universe, made",
+  "بحب": "with love",
+  "بعيد عن دوشة الـ ai.": ", far from the AI noise.",
+  "- المنتجات -": "- Products -",
+  "منتجات رقمية : بساطة.. جمال.. وترتيب.": "Digital products: simplicity, beauty, order.",
+  "مجاني بالكامل": "Completely free",
+  "صورة الغلاف (1:1)": "Cover image (1:1)",
+  "تضاف لاحقاً": "added later",
+  "كل اللي ممكن يدور في بالك قبل ما تبدأ": "Everything you might be wondering before you start",
+  "إزاي هستلم الملف بعد التحميل؟": "How do I receive the file after I download it?",
+  "بيوصلك على الإيميل فوراً أو عبر الواتساب كاحتياطي، جاهز للطباعة أو الاستخدام الديجيتال.": "It lands in your email right away, or on WhatsApp as a backup, ready to print or use digitally.",
+  "هل المخطط فعلاً مجاني؟": "Is the planner really free?",
+  "أيوه تقدر تاخده مجاناً تماماً، والمساهمة اختيارية لو حابب تشجعنا نكمل.": "Yes, you can take it completely free. A contribution is optional if you want to help us keep going.",
+  "إزاي أستخدم ملف الـ PDF على الآيباد أو الموبايل؟": "How do I use the PDF on a tablet or phone?",
+  "تقدر تفتحه على أي تطبيق ملاحظات زي GoodNotes أو Notability أو تطبعه A4 بجودة عالية.": "Open it in any notes app like GoodNotes or Notability, or print it on A4 at high quality.",
+  "لو واجهت مشكلة في الاستلام أعمل إيه؟": "What if I have a problem receiving it?",
+  "كلمني مباشرة على واتساب أو إنستجرام وهبعتهولك بنفسي في أسرع وقت.": "Message me directly on WhatsApp or Instagram and I will send it to you myself as soon as I can.",
+  "في ليلة هادية، وأنا باصص للسما، سألت نفسي: ليه فيه أفكار بتنوّر جوانا وبعدين تنطفي من غير ما حد يشوفها؟": "On a quiet night, looking up at the sky, I asked myself: why do some ideas light up inside us and then go out before anyone sees them?",
+  "ومن هنا بدأت": "And that is how",
+  ". مساحة صغيرة في كون كبير، بحط فيها حاجة معمولة": ". A small space in a big universe, where I put something made",
+  "، يمكن توصلك في وقتها وتنوّرلك حتة من طريقك.": ", something that might reach you right when you need it and light up a piece of your road.",
+  "خلينا على تواصل": "Let us stay in touch",
+  "صُنع": "Made",
+  "في": "in",
+  "رجوع لفوق": "Back to top",
+  "مخطط رمضان 2027": "Ramadan 2027 Planner",
+  "مش مجرد PDF ، دي رحلة كتبتها عشان تطلعك من الحيرة بعيد عن دوشة الـ ai": "Not just a PDF. It is a journey I wrote to take you out of the confusion, far from the AI noise.",
+  "جاهز للطباعه او ديجيتال pdf": "Ready to print or use as a digital PDF",
+  "مجاناً": "Free",
+  "مساهمتك مهما كانت بسيطة هتفرحني": "Any contribution, however small, makes me happy",
+  "هيوصلك عليه الملف تلقائي": "The file is sent there automatically",
+  "احتياطي في حالة لم يصلك الملف": "A backup in case the file does not reach you",
+  "مش حابب أكتب رقم": "I would rather not share a number",
+  "طرق التحويل (": "Payment methods (",
+  "جنيه)": "EGP)",
+  "فودافون كاش": "Vodafone Cash",
+  "نسخ الرقم": "Copy number",
+  "الدفع عبر إنستا باي (InstaPay)": "Pay with InstaPay",
+  "افتح الرابط": "Open link",
+  "المساهمة من خارج مصر": "Contribute from outside Egypt",
+  "(بالكارت)": "(by card)",
+  "إرفاق صورة التحويل هنا ضرورية": "Attach transfer screenshot (required)",
+  "تحميل المخطط مجاناً": "Download the planner for free",
+  "سلة التسوق": "Shopping cart",
+  "تعرف عليّ": "About me",
+  "اضغط لقراءة قصتي": "Tap to read my story",
+  "غلاف مخطط رمضان 2027": "Ramadan 2027 planner cover",
+  "الصورة السابقة": "Previous image",
+  "الصورة التالية": "Next image",
+  "إغلاق": "Close",
+  "أو اكتب المبلغ اللي تحبه": "Or type the amount you like",
+  "غلاف رمضان 2027 على التابلت": "Ramadan 2027 cover on a tablet",
+  "غلاف رمضان 2027 على الهاتف": "Ramadan 2027 cover on a phone",
+  "تمت إضافة مخطط رمضان 2027 للسلة ✦": "Ramadan 2027 planner added to the cart ✦",
+  "من غير رقم": "No number",
+  "تأكيد الطلب وإرسال المخطط ✦": "Confirm and send the planner ✦",
+  "تم نسخ رقم فودافون كاش ✓": "Vodafone Cash number copied ✓",
+  "الرقم: 01043326617": "Number: 01043326617",
+  "اكتب إيميل صح، الملف بيوصلك عليه": "Enter a valid email. The file is sent to it.",
+  "الرقم لازم يكون مصري: ١١ رقم يبدأ بـ 010 أو 011 أو 012 أو 015": "The number must be Egyptian: 11 digits starting with 010, 011, 012 or 015",
+  "لازم ترفق صورة التحويل عشان الطلب يتم": "You must attach the transfer screenshot for the order to go through",
+  "تعذّر تجهيز الصورة. أعد اختيارها أو أرسل الطلب من غيرها.": "Could not prepare the image. Pick it again or send the order without it.",
+  "تعذّر إرسال الطلب. حاول مرة أخرى.": "Could not send the order. Please try again."
+};
+
+      var RULES = [
+        [/^(\d+)\s*\/\s*(\d+)\s*صور$/, function (m) { return m[1] + ' / ' + m[2] + ' photos'; }],
+        [/^صورة\s*(\d+)$/, function (m) { return 'Image ' + m[1]; }],
+        [/^عرض الصورة\s*(\d+)$/, function (m) { return 'View image ' + m[1]; }],
+        [/^✓\s*تم إرفاق:\s*(.+)$/, function (m) { return '✓ Attached: ' + m[1]; }],
+        [/^الرقم:\s*(\S+)$/, function (m) { return 'Number: ' + m[1]; }]
+      ];
+
+      var origText = new Map();
+      var origAttr = new Map();
+      var lang = 'ar';
+      var rtlEls = [];
+      var trEls = [];
+
+      function norm(s) {
+        return String(s).replace(/[\u200e\u200f\u061c\u00a0]/g, ' ').replace(/\s+/g, ' ').trim();
+      }
+
+      function lookup(core) {
+        if (Object.prototype.hasOwnProperty.call(DICT, core)) return DICT[core];
+        for (var i = 0; i < RULES.length; i++) {
+          var m = core.match(RULES[i][0]);
+          if (m) return RULES[i][1](m);
+        }
+        return null;
+      }
+
+      function toEnglishText(node) {
+        var raw = node.nodeValue;
+        if (!raw || !ARABIC.test(raw)) return;
+        var parent = node.parentNode;
+        if (parent && /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(parent.nodeName)) return;
+        var m = raw.match(/^(\s*)([\s\S]*?)(\s*)$/);
+        if (!m) return;
+        var lead = m[1], body = m[2], trail = m[3];
+        var core = norm(body);
+        if (!core) return;
+        var trans = lookup(core);
+        if (trans === null) return;
+        if (origText.has(node) && origText.get(node) !== raw) origText.set(node, raw);
+        if (!origText.has(node)) origText.set(node, raw);
+        var out = lead + trans + trail;
+        if (/^[,.;:!?،؛]/.test(trans)) out = trans + trail;
+        if (node.nodeValue !== out) node.nodeValue = out;
+      }
+
+      function toArabicText(node) {
+        if (!origText.has(node)) return;
+        var original = origText.get(node);
+        if (node.nodeValue !== original) node.nodeValue = original;
+      }
+
+      function toEnglishAttr(el, attr) {
+        var v = el.getAttribute(attr);
+        if (v === null || v === undefined || !ARABIC.test(v)) return;
+        var core = norm(v);
+        if (!core) return;
+        var trans = lookup(core);
+        if (trans === null) return;
+        var store = origAttr.get(el);
+        if (!store) { store = {}; origAttr.set(el, store); }
+        if (!Object.prototype.hasOwnProperty.call(store, attr)) store[attr] = v;
+        if (el.getAttribute(attr) !== trans) el.setAttribute(attr, trans);
+      }
+
+      function toArabicAttr(el) {
+        var store = origAttr.get(el);
+        if (!store) return;
+        for (var i = 0; i < ATTRS.length; i++) {
+          var a = ATTRS[i];
+          if (Object.prototype.hasOwnProperty.call(store, a) && el.getAttribute(a) !== store[a]) {
+            el.setAttribute(a, store[a]);
+          }
+        }
+      }
+
+      function eachTextNode(root, fn) {
+        if (!root) return;
+        if (root.nodeType === 3) { fn(root); return; }
+        if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+        var node = walker.nextNode();
+        while (node) { fn(node); node = walker.nextNode(); }
+      }
+
+      function eachElement(root, fn) {
+        if (!root || root.nodeType !== 1) return;
+        fn(root);
+        var list = root.querySelectorAll('*');
+        for (var i = 0; i < list.length; i++) fn(list[i]);
+      }
+
+      function translateAttrsIn(root) {
+        eachElement(root, function (el) {
+          for (var k = 0; k < ATTRS.length; k++) toEnglishAttr(el, ATTRS[k]);
+        });
+      }
+
+      function updateButton() {
+        var btn = document.getElementById('langToggleBtn');
+        var label = document.getElementById('langToggleLabel');
+        if (!btn || !label) return;
+        var isEn = lang === 'en';
+        label.textContent = isEn ? 'عربي' : 'EN';
+        btn.setAttribute('aria-label', isEn ? 'Switch to Arabic' : 'Switch to English');
+        btn.setAttribute('title', isEn ? 'Switch to Arabic' : 'Switch to English');
+      }
+
+      function setLang(next, persist) {
+        lang = next === 'en' ? 'en' : 'ar';
+        var isEn = lang === 'en';
+
+        document.documentElement.setAttribute('lang', isEn ? 'en' : 'ar');
+        document.documentElement.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+        document.title = isEn ? 'stary store | Stary Store' : 'stary store | متجر ستاري';
+
+        var i;
+        for (i = 0; i < rtlEls.length; i++) rtlEls[i].setAttribute('dir', isEn ? 'ltr' : 'rtl');
+        for (i = 0; i < trEls.length; i++) {
+          trEls[i].classList.toggle('text-right', !isEn);
+          trEls[i].classList.toggle('text-left', isEn);
+        }
+
+        if (isEn) {
+          eachTextNode(document.body, toEnglishText);
+          translateAttrsIn(document.body);
+        } else {
+          eachTextNode(document.body, toArabicText);
+          eachElement(document.body, toArabicAttr);
+        }
+
+        updateButton();
+        if (persist) {
+          try { localStorage.setItem(STORAGE_KEY, lang); } catch (e) {}
+        }
+      }
+
+      var observer = new MutationObserver(function (records) {
+        if (lang !== 'en') return;
+        for (var i = 0; i < records.length; i++) {
+          var r = records[i];
+          if (r.type === 'characterData') {
+            toEnglishText(r.target);
+          } else if (r.type === 'attributes') {
+            toEnglishAttr(r.target, r.attributeName);
+          } else if (r.type === 'childList') {
+            for (var j = 0; j < r.addedNodes.length; j++) {
+              var n = r.addedNodes[j];
+              if (n.nodeType === 3) toEnglishText(n);
+              else if (n.nodeType === 1) {
+                eachTextNode(n, toEnglishText);
+                translateAttrsIn(n);
+              }
+            }
+          }
+        }
+      });
+
+      function start() {
+        var fromUrl = null;
+        try { fromUrl = new URLSearchParams(window.location.search).get('lang'); } catch (e) {}
+        var saved = null;
+        try { saved = localStorage.getItem(STORAGE_KEY); } catch (e) {}
+
+        var initial = 'ar';
+        if (fromUrl === 'en' || fromUrl === 'ar') initial = fromUrl;
+        else if (saved === 'en' || saved === 'ar') initial = saved;
+
+        rtlEls = Array.prototype.slice.call(document.querySelectorAll('[dir="rtl"]'));
+        trEls = Array.prototype.slice.call(document.querySelectorAll('.text-right'));
+
+        var btn = document.getElementById('langToggleBtn');
+        if (btn) {
+          btn.addEventListener('click', function () {
+            setLang(lang === 'en' ? 'ar' : 'en', true);
+          });
+        }
+
+        setLang(initial, true);
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true,
+          characterData: true,
+          attributes: true,
+          attributeFilter: ATTRS
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start);
+      } else {
+        start();
+      }
+    })();
+  </script>
 </body>
 </html>
